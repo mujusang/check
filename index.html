@@ -228,7 +228,7 @@
   .resbtns{flex:none;display:flex;flex-direction:column;gap:5px}
   .resbtns a{display:grid;place-items:center;min-width:56px;min-height:26px;border-radius:8px;font-size:11.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink-2);background:var(--card);padding:0 7px}
   .resbtns a.k{background:#fee500;border-color:#fee500;color:#3c1e1e}
-  .resfoot{display:flex;justify-content:flex-end;margin-top:6px;padding-right:1px}
+  .resfoot{display:flex;justify-content:flex-start;margin-top:5px;padding-left:2px}
   .ghost{font-size:12px;color:var(--muted);border:1px solid var(--line-2);background:transparent;border-radius:8px;padding:5px 9px}
 
   /* ---------- constitution ---------- */
@@ -257,6 +257,7 @@
   .qopt[aria-checked="true"] .dot{border-color:var(--brand-2);background:var(--brand-2);box-shadow:inset 0 0 0 3px #fff}
   .cresult{margin-top:16px}
   .typecard{background:var(--brand);color:#fff;border-radius:var(--radius);padding:20px 18px}
+  .typecard.neutral{background:#3f4a48}
   .typecard .lab{font-size:12px;letter-spacing:.08em;color:#bfd8ce}
   .typecard h2{margin:4px 0 2px;font-size:26px;letter-spacing:-.01em}
   .typecard .desc{font-size:14px;color:#e3efe9;line-height:1.6}
@@ -850,13 +851,28 @@ function pct(a,b){ const t=a+b; return t? Math.round(a/t*100) : 50; }
 function conResult(){
   document.body.dataset.con = 'result';
   const ax = conScores();
-  const {best, second} = conType(ax);
+  const {best, second, scores} = conType(ax);
+  const margin = (a,b) => { const t=(a||0)+(b||0); return t ? Math.abs((a||0)-(b||0))/t : 0; };
+  const neutral = margin(ax.lean,ax.heavy)<0.2 && margin(ax.heat,ax.cold)<0.2 && margin(ax.strong,ax.weak)<0.2;
+  const AXOF = {lean:()=>margin(ax.lean,ax.heavy), heavy:()=>margin(ax.lean,ax.heavy),
+                heat:()=>margin(ax.heat,ax.cold), cold:()=>margin(ax.heat,ax.cold),
+                strong:()=>margin(ax.strong,ax.weak), weak:()=>margin(ax.strong,ax.weak)};
+  const TAX = {'마한허':['lean','cold','weak'],'마열허':['lean','heat','weak'],
+               '통한허':['heavy','cold','weak'],'통열실':['heavy','heat','strong'],'통열허':['heavy','heat','weak']};
+  const diffAx = TAX[best].map((a,i)=>TAX[best][i]!==TAX[second][i] ? a : null).filter(Boolean);
+  const nearTie = !neutral && (scores[best]-scores[second]) <= 0.15*Math.max(scores[best],1)
+                  && diffAx.every(a=>AXOF[a]() < 0.4);
   const T = TYPES[best];
   const leanP = pct(ax.lean, ax.heavy), heatP = pct(ax.heat, ax.cold), strongP = pct(ax.strong, ax.weak);
   const close = second && Math.abs((ax[second]||0)-0)>=0; // placeholder to keep simple
   let h = '';
-  h += '<div class="typecard"><div class="lab">체질 경향 · 참고용</div>'+
-       '<h2>'+esc(best)+' 경향</h2><div class="desc">'+esc(T.sum)+'</div></div>';
+  if(neutral){
+    h += '<div class="typecard neutral"><div class="lab">체질 경향 · 참고용</div>'+
+         '<h2>경향이 뚜렷하지 않아요</h2><div class="desc">답변이 여러 쪽에 고루 걸쳐 있어 한쪽으로 단정하기 어렵습니다. 이럴 때일수록 진맥과 문진으로 확인하는 것이 정확합니다.</div></div>';
+  } else {
+    h += '<div class="typecard"><div class="lab">체질 경향 · 참고용</div>'+
+         '<h2>'+esc(best)+' 경향</h2><div class="desc">'+esc(T.sum)+(nearTie?' · <b>'+esc(second)+'</b> 경향도 비슷하게 나타납니다':'')+'</div></div>';
+  }
   h += '<div class="axis">'+
     '<div class="arow"><b>마른 편 '+leanP+'%</b><span>통통한 편 '+(100-leanP)+'%</span></div>'+
     '<div class="track"><i class="l" style="width:'+leanP+'%"></i><i class="r" style="width:'+(100-leanP)+'%"></i></div>'+
@@ -865,8 +881,16 @@ function conResult(){
     '<div class="arow"><b>기운 실한 편 '+strongP+'%</b><span>허한 편 '+(100-strongP)+'%</span></div>'+
     '<div class="track"><i class="l" style="width:'+strongP+'%"></i><i class="r" style="width:'+(100-strongP)+'%"></i></div>'+
   '</div>';
-  h += '<div class="cblock"><h3>이런 경향이 보여요</h3><p style="margin:0;font-size:14px;line-height:1.65;color:var(--ink-2)">'+esc(T.desc)+'</p></div>';
-  h += '<div class="cblock"><h3>생활에서 챙기면 좋은 것</h3><ul>'+T.care.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  if(neutral){
+    h += '<div class="cblock"><h3>그래도 챙기면 좋은 것</h3><ul>'+
+      ['찬 음식과 뜨거운 음식 어느 한쪽으로 치우치지 않게 드세요.',
+       '잠자는 시간을 일정하게 두고 과로를 피하세요.',
+       '몸이 무겁거나 차갑게 느껴지는 부위를 따뜻하게 해 주세요.',
+       '불편한 증상이 이어지면 진료로 확인해 보세요.'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  } else {
+    h += '<div class="cblock"><h3>이런 경향이 보여요</h3><p style="margin:0;font-size:14px;line-height:1.65;color:var(--ink-2)">'+esc(T.desc)+'</p></div>';
+    h += '<div class="cblock"><h3>생활에서 챙기면 좋은 것</h3><ul>'+T.care.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  }
   h += '<div class="cblock" style="border-color:#efc8bd;background:var(--warn-soft)">'+
        '<h3 style="color:var(--warn)">꼭 기억해 주세요</h3>'+
        '<p style="margin:0;font-size:13.5px;line-height:1.65;color:#6d3a2c">이 결과는 <b>참고용 경향</b>입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 치료 방향이 달라집니다. 불편한 증상이 있으면 진료로 확인해 주세요.</p></div>';
