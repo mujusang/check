@@ -73,7 +73,7 @@
   .brand .leaf{width:16px;height:16px;flex:none;color:var(--brand-2)}
   .hdrow{display:flex;align-items:center;gap:8px;margin-top:4px}
   h1{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--brand)}
-  .hdrback{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:19px;line-height:1;color:var(--brand);align-items:center;justify-content:center;padding-bottom:3px}
+  .hdrback{display:none;flex:none;height:34px;padding:0 11px 2px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:700;color:var(--brand);align-items:center;justify-content:center}
   body[data-view="detail"] .hdrback{display:inline-flex}
   .hsub{margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
   .tabs{display:flex;gap:6px;padding:0 16px 10px;max-width:720px;margin:0 auto}
@@ -148,11 +148,7 @@
   /* ---------- detail ---------- */
   body[data-tab="symptoms"][data-view="detail"] .pane-list{display:none}
   body[data-view="list"] .pane-detail{display:none}
-  .back{
-    display:inline-flex;align-items:center;gap:6px;margin:14px 0 10px;
-    font-size:14px;font-weight:700;color:var(--brand);
-    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;
-  }
+  .pane-detail{padding-top:8px;padding-bottom:110px}
   .dhead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
   .kicker{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--muted)}
   .dhead h2{margin:6px 0 3px;font-size:23px;line-height:1.25;letter-spacing:-.02em}
@@ -314,7 +310,7 @@
       <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-7 0-13 3-13 10 0 2 .7 3.6 1.8 4.8C11 15 15 12 20 11"/><path d="M4 21c1-4 3-7 6-9"/></svg>
       <span>가온자리한의원 · 부산 동래</span>
     </div>
-    <div class="hdrow"><button id="hdrBack" class="hdrback" aria-label="목록으로">‹</button><h1>증상·체질 자가체크</h1></div>
+    <div class="hdrow"><button id="hdrBack" class="hdrback" aria-label="목록으로">‹ 목록</button><h1>증상·체질 자가체크</h1></div>
     <p class="hsub">진료 전에 1분, 몸 상태를 미리 살펴보세요</p>
   </div>
   <div class="tabs" role="tablist" aria-label="자가체크 종류">
@@ -362,7 +358,7 @@
         <p>체형·더위와 추위·소화·수면·땀 등 14가지를 여쭙습니다. 1분이면 끝나고, 지금 내 몸이 어느 쪽으로 기울어 있는지 경향을 보여 드립니다.</p>
         <ul>
           <li>결과는 <b>참고용 경향</b>이며 체질을 확정하는 검사가 아닙니다.</li>
-          <li>같은 체질이라도 지금의 한열·허실에 따라 처방이 달라지므로, 정확한 감별은 <b>진맥과 문진</b>으로 확인합니다.</li>
+          <li>같은 체질이라도 지금의 한열·허실에 따라 치료 방향이 달라지므로, 정확한 감별은 <b>진맥과 문진</b>으로 확인합니다.</li>
           <li>답변은 이 기기에만 저장되고 서버로 보내지 않습니다.</li>
         </ul>
         <button class="btn-primary" id="conStartBtn">체질 경향 체크 시작</button>
@@ -569,7 +565,6 @@ function renderDetail(){
   wrap.style.setProperty('--cat', color);
 
   let h = '';
-  h += '<button class="back" id="backBtn">‹ 목록으로</button>';
   h += '<div class="dhead">';
   h += '<div class="kicker"><span style="color:'+color+'">●</span><span>'+esc(f.category)+'</span><span>·</span><span>'+
        (f.mode==='score'?'점수 합산':f.mode==='steps'?'단계 확인':f.mode==='guide'?'비교 안내':'체크형')+'</span></div>';
@@ -654,7 +649,6 @@ function renderDetail(){
   h += '<p class="note" style="margin-top:12px">체크 결과는 참고용이며 진단이 아닙니다. 정확한 진단과 처방은 진료 시 진맥과 상담으로 확인합니다.</p>';
 
   wrap.innerHTML = h;
-  el('#backBtn').onclick = closeForm;
   el('#resetOne').onclick = ()=>{ store.clear(f.id); renderDetail(); window.scrollTo(0,0); };
   wrap.querySelectorAll('.item input').forEach(inp=>{
     inp.onchange = ()=>{ st.checks[inp.dataset.chk] = inp.checked; store.set(f.id, st); refreshResult(); };
@@ -817,7 +811,6 @@ function conQuestion(){
   el('#qcard').querySelectorAll('.qopt').forEach(b=>{
     b.onclick = ()=>{
       conState.ans[conState.i] = Number(b.dataset.oi);
-      try{ localStorage.setItem('gcheck_con', JSON.stringify(conState.ans)); }catch(e){}
       setTimeout(()=>{
         if(conState.i < CQ.length-1){ conState.i++; conQuestion(); }
         else conResult();
@@ -876,7 +869,7 @@ function conResult(){
   h += '<div class="cblock"><h3>생활에서 챙기면 좋은 것</h3><ul>'+T.care.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   h += '<div class="cblock" style="border-color:#efc8bd;background:var(--warn-soft)">'+
        '<h3 style="color:var(--warn)">꼭 기억해 주세요</h3>'+
-       '<p style="margin:0;font-size:13.5px;line-height:1.65;color:#6d3a2c">이 결과는 <b>참고용 경향</b>입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 처방이 달라집니다. 불편한 증상이 있으면 진료로 확인해 주세요.</p></div>';
+       '<p style="margin:0;font-size:13.5px;line-height:1.65;color:#6d3a2c">이 결과는 <b>참고용 경향</b>입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 치료 방향이 달라집니다. 불편한 증상이 있으면 진료로 확인해 주세요.</p></div>';
   h += '<div class="cbtns">'+
        '<a class="cbtn solid" href="tel:0517228063">전화로 상담</a>'+
        '<a class="cbtn kakao" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡 채널 상담</a>'+
