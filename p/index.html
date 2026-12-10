@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>증상·체질 자가체크</title>
+<meta name="description" content="증상별 26종 체크리스트와 1분 체질·몸 상태 경향 체크. 진료 전에 미리 살펴보세요. 참고용 안내입니다.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#1f5145">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="증상·체질 자가체크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="증상·체질 자가체크">
+<meta property="og:description" content="증상별 26종 체크리스트와 1분 체질 경향 체크. 진료 전에 미리 살펴보세요.">
+<meta property="og:image" content="https://check.gaonnarae.com/p/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="증상·체질 자가체크">
+<meta name="twitter:description" content="증상별 26종 체크리스트와 1분 체질 경향 체크. 진료 전에 미리 살펴보세요.">
+<meta name="twitter:image" content="https://check.gaonnarae.com/p/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  html,body{margin:0;height:100%;background:#f7f4ec;color:#3d4248;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    min-height:100%;padding:24px;text-align:center}
+  .t{font-size:17px;font-weight:700;color:#1f5145;letter-spacing:-.01em}
+  .s{font-size:13.5px;color:#767065;line-height:1.6}
+  a.btn{margin-top:6px;display:inline-block;padding:13px 20px;border-radius:12px;background:#1f5145;color:#fff;
+    font-weight:700;font-size:14.5px;text-decoration:none}
+  .bar{width:120px;height:3px;border-radius:99px;background:#e3dbcb;overflow:hidden}
+  .bar i{display:block;height:100%;width:40%;background:#2f7a63;border-radius:99px;
+    animation:go 1s ease-in-out infinite alternate}
+  @keyframes go{from{transform:translateX(0)}to{transform:translateX(90px)}}
+</style>
+<script>
+  /* 공용 진입점 — 이 주소는 한의원 안내가 없는 미리보기 카드를 쓰고,
+     실제 화면은 공용 모드(?public=1)로 넘긴다. 항목(?item=)은 그대로 이어 준다. */
+  (function(){
+    var q = location.search ? location.search.slice(1) : '';
+    var parts = q ? q.split('&').filter(function(x){ return x && !/^(public|share)=/.test(x); }) : [];
+    parts.unshift('public=1');
+    location.replace('/?' + parts.join('&') + (location.hash || ''));
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><i></i></div>
+  <div class="t">증상·체질 자가체크</div>
+  <div class="s">자가체크를 여는 중입니다.</div>
+  <a class="btn" href="/?public=1">자가체크 열기</a>
+</div>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가온자리한의원 | 증상·체질 자가체크</title>
+<script>(function(){try{var p=new URLSearchParams(location.search);if(p.get('public')==='1'||p.get('share')==='1'){document.documentElement.setAttribute('data-public','');document.title='증상·체질 자가체크';}}catch(e){}})();</script>
 <meta name="description" content="부산 동래 가온자리한의원 환자용 자가체크. 26종 증상별 체크리스트와 1분 체질·몸 상태 경향 체크를 진료 전에 미리 살펴보세요. 참고용 안내입니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://check.gaonnarae.com/">
@@ -295,6 +296,12 @@
   .privacy{margin:12px 2px 0;font-size:12px;color:var(--muted);line-height:1.65}
   .copy{margin-top:14px;font-size:11.5px;color:#9c968a}
 
+  /* ---------- 공용 모드 (?public=1 · ?share=1) ---------- */
+  .pub-only{display:none}
+  html[data-public] .clinic-only{display:none!important}
+  html[data-public] .pub-only{display:block}
+  .resfoot{flex-wrap:wrap;gap:8px}
+
   @media (min-width:600px){
     h1{font-size:24px}
     .dhead h2{font-size:26px}
@@ -307,7 +314,7 @@
 <body data-tab="symptoms" data-view="list">
 <header class="top">
   <div class="top-in">
-    <div class="brand">
+    <div class="brand clinic-only">
       <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-7 0-13 3-13 10 0 2 .7 3.6 1.8 4.8C11 15 15 12 20 11"/><path d="M4 21c1-4 3-7 6-9"/></svg>
       <span>가온자리한의원 · 부산 동래</span>
     </div>
@@ -343,7 +350,7 @@
       <div class="meta"><span id="cnt"></span><span>불편한 부위부터 골라 보세요</span></div>
       <div class="cards" id="cards"></div>
       <div class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 말로 찾아보세요.</div>
-      <p class="listfoot">가온자리한의원 자가검진표(26종)의 문항과 판정 안내를 그대로 옮긴 참고용 도구입니다. 체크한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지지 않습니다.</p>
+      <p class="listfoot"><span class="clinic-only">가온자리한의원 </span>자가검진표(26종)의 문항과 판정 안내를 그대로 옮긴 참고용 도구입니다. 체크한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지지 않습니다.</p>
     </div>
 
     <div class="pane-detail" id="detail">
@@ -378,17 +385,23 @@
   </section>
 
   <footer class="clinic">
-    <div class="nm">가온자리한의원</div>
-    <div class="row">부산 동래구 중앙대로1325번길 29, 4층 (온천동)</div>
-    <div class="row">진료 <b>평일 10:00–18:00</b> · <b>토 10:00–13:00</b> (예약제) · 일요일 휴무</div>
-    <div class="row">예약·문의 <a href="tel:0517228063"><b>051-722-8063</b></a></div>
-    <div class="links">
-      <a href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카카오톡 채널로 상담하기 <em>›</em></a>
-      <a href="https://mujusang.github.io/saju/?utm_source=check" target="_blank" rel="noopener">사주도사 — 오늘의 운과 7대 운 <span class="s">무료</span><em>›</em></a>
-      <a href="https://mujusang.github.io/herbal-safety/" target="_blank" rel="noopener">한약, 간에 괜찮을까요? <span class="s">연구 자료</span><em>›</em></a>
+    <div class="clinic-only">
+      <div class="nm">가온자리한의원</div>
+      <div class="row">부산 동래구 중앙대로1325번길 29, 4층 (온천동)</div>
+      <div class="row">진료 <b>평일 10:00–18:00</b> · <b>토 10:00–13:00</b> (예약제) · 일요일 휴무</div>
+      <div class="row">예약·문의 <a href="tel:0517228063"><b>051-722-8063</b></a></div>
+      <div class="links">
+        <a href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카카오톡 채널로 상담하기 <em>›</em></a>
+        <a href="https://mujusang.github.io/saju/?utm_source=check" target="_blank" rel="noopener">사주도사 — 오늘의 운과 7대 운 <span class="s">무료</span><em>›</em></a>
+        <a href="https://mujusang.github.io/herbal-safety/" target="_blank" rel="noopener">한약, 간에 괜찮을까요? <span class="s">연구 자료</span><em>›</em></a>
+      </div>
+      <p class="privacy">이 페이지의 체크 내용과 체질 체크 답변은 보내주신 휴대폰(브라우저) 안에만 저장되며, 어디로도 전송되지 않습니다. 기기 저장 기록을 지우면 함께 사라집니다.</p>
+      <div class="copy">본 페이지는 의학적 진단·처방이 아닌 참고용 안내입니다. © 가온자리한의원</div>
     </div>
-    <p class="privacy">이 페이지의 체크 내용과 체질 체크 답변은 보내주신 휴대폰(브라우저) 안에만 저장되며, 어디로도 전송되지 않습니다. 기기 저장 기록을 지우면 함께 사라집니다.</p>
-    <div class="copy">본 페이지는 의학적 진단·처방이 아닌 참고용 안내입니다. © 가온자리한의원</div>
+    <div class="pub-only">
+      <p class="privacy" style="margin-top:0">이 페이지의 체크 내용과 체질 체크 답변은 보내주신 휴대폰(브라우저) 안에만 저장되며, 어디로도 전송되지 않습니다. 기기 저장 기록을 지우면 함께 사라집니다.</p>
+      <div class="copy">본 페이지는 의학적 진단·처방이 아닌 참고용 안내입니다.</div>
+    </div>
   </footer>
 </main>
 
@@ -400,6 +413,19 @@ const DATA = {"categories":[{"key":"척추·관절","label":"척추·관절","co
 const el = s => document.querySelector(s);
 const elAll = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* 공용 모드: ?public=1 또는 ?share=1 로 들어오면 한의원 안내 없이 자가체크만 보인다 */
+const PUB = document.documentElement.hasAttribute('data-public');
+
+/* 주소창에 지금 보고 있는 상태(탭·항목)를 유지하면서 공용 설정은 그대로 둔다 */
+function stateUrl(extra){
+  const p = new URLSearchParams(location.search);
+  p.delete('tab'); p.delete('item');
+  if(extra && extra.tab) p.set('tab', extra.tab);
+  if(extra && extra.item) p.set('item', extra.item);
+  const s = p.toString();
+  return s ? '?' + s : location.pathname;
+}
 
 const CATS = DATA.categories;
 const catColor = {};
@@ -424,7 +450,7 @@ function setTab(name, push){
   el('#tabCon').setAttribute('aria-selected', String(isCon));
   document.body.dataset.tab = isCon?'constitution':'symptoms';
   if(!isCon) document.body.dataset.view = 'list';
-  const url = isCon ? '?tab=constitution' : '?tab=symptoms';
+  const url = isCon ? stateUrl({tab:'constitution'}) : stateUrl({});
   if(push!==false){
     try{ history.replaceState(null,'',url); }catch(e){}
   }
@@ -495,6 +521,120 @@ function evaluate(f, st){
 }
 const stampText = s => s==='warn' ? '상담<br>권장' : s==='ok' ? '기준<br>미해당' : '안내';
 
+/* ================= 결과 복사 ================= */
+function todayKR(){ const d=new Date(); return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+function stripNo(s){ return String(s==null?'':s).replace(/^\s*\d+\s*[.)]\s*/,''); }
+
+function resultText(f, st){
+  st = st || {};
+  const checks = st.checks||{}, yes = st.yes||{}, scores = st.scores||{}, steps = st.steps||{};
+  const L = [f.name+' 자가체크 결과 ('+todayKR()+')'];
+  if(f.question && f.question!==f.name) L.push(f.question);
+  L.push('');
+  let n = 0;
+  if(f.mode==='steps'){
+    (f.steps||[]).forEach((s,i)=>{ n++; L.push(n+'. '+(steps[i]?'☑ ':'☐ ')+s.title); });
+  } else if(f.mode==='guide'){
+    (f.guideCards||[]).forEach(c=>{ n++; L.push(n+'. '+c.title); });
+  } else {
+    (f.groups||[]).forEach((g,gi)=>{
+      const gl = stripNo(g.label);
+      if(gl) L.push(gl);
+      (g.items||[]).forEach((it,ii)=>{
+        n++;
+        const text = typeof it==='string' ? it : it.text;
+        const id = itemId(gi,ii);
+        if(f.mode==='score'){
+          const v = scores[id];
+          if(v===undefined||v===null||v===''){ L.push(n+'. '+text+' — 미선택'); }
+          else {
+            const opts = (it && it.pts) ? f.scoreOptions.map((o,k)=>({label:o.label, v:it.pts[k]})) : f.scoreOptions;
+            const hit = opts.filter(o=>Number(o.v)===Number(v))[0];
+            L.push(n+'. '+text+' — '+Number(v)+'점'+(hit?'('+hit.label+')':''));
+          }
+        } else {
+          L.push(n+'. '+(checks[id]?'☑ ':'☐ ')+text);
+        }
+      });
+      L.push('');
+    });
+    if(f.mode==='score' && f.scoreLast){
+      n++;
+      const lv = scores['last'];
+      const lopt = (lv===undefined||lv===null||lv==='') ? null : f.scoreLast.options.filter(o=>Number(o.v)===Number(lv))[0];
+      L.push(n+'. '+f.scoreLast.label+' — '+(lopt?lopt.label:'미선택'));
+      L.push('');
+    }
+    if(f.yesno && f.yesno.length){
+      f.yesno.forEach(y=>{
+        n++;
+        const a = yes[y.id];
+        L.push(n+'. '+stripNo(y.label));
+        L.push('    '+(a==='예'?'☑ 예':'☐ 예')+'    '+(a==='아니요'?'☑ 아니요':'☐ 아니요')+(a?'':'  (미응답)'));
+      });
+      L.push('');
+    }
+  }
+  const r = evaluate(f, st);
+  if(f.mode==='guide'){
+    if(f.verdict) L.push('판정 기준: '+f.verdict);
+  } else {
+    L.push('판정: '+r.line+(r.sub?' — '+r.sub:''));
+    if(f.verdict) L.push('안내: '+f.verdict);
+  }
+  if(f.rule && f.rule.note && f.mode!=='guide') L.push('기준: '+f.rule.note);
+  L.push('');
+  L.push('※ 참고용 자가체크입니다. 의학적 진단이 아니며, 정확한 진단과 처방은 진료 시 상담으로 확인합니다.');
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function legacyCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    if(ta.setSelectionRange){ try{ ta.setSelectionRange(0, text.length); }catch(e){} }
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(()=>true, ()=>legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function flashCopy(btn, ok){
+  if(!btn) return;
+  if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+  const prev = btn.dataset.label;
+  btn.textContent = ok ? '✓ 복사했습니다' : '길게 눌러 복사해 주세요';
+  clearTimeout(btn._t);
+  btn._t = setTimeout(()=>{ btn.textContent = prev; }, 1800);
+}
+function copyWithFallback(text, btn){
+  copyText(text).then(ok=>{
+    if(ok){ flashCopy(btn, true); return; }
+    try{ window.prompt('아래 내용을 길게 눌러 복사하세요.', text); }catch(e){}
+  });
+}
+
+function findForm(q){
+  if(!q) return null;
+  const s = String(q).trim();
+  if(!s) return null;
+  const norm = t => String(t==null?'':t).replace(/\s+/g,'').toLowerCase();
+  const nq = norm(s);
+  let f = byId[s] || byId[s.toLowerCase()];
+  if(!f) f = FORMS.filter(x=>norm(x.id)===nq || norm(x.name)===nq || String(x.no)===s)[0];
+  if(!f) f = FORMS.filter(x=>norm(x.name).indexOf(nq)!==-1 || norm(x.question).indexOf(nq)!==-1)[0];
+  if(!f) f = FORMS.filter(x=>(x.keywords||[]).some(k=>norm(k)===nq))[0];
+  return f || null;
+}
+
+
 function buildChips(){
   const wrap = el('#chips');
   const all = ['전체'].concat(CATS.map(c=>c.key));
@@ -550,11 +690,13 @@ function openForm(id){
   renderDetail();
   window.scrollTo(0,0);
   requestAnimationFrame(()=>window.scrollTo(0,0));
+  try{ history.replaceState(null,'',stateUrl({item:current.id})); }catch(e){}
 }
 function closeForm(){
   document.body.dataset.view = 'list';
   current = null;
   window.scrollTo(0,0);
+  try{ history.replaceState(null,'',stateUrl({})); }catch(e){}
 }
 
 function renderDetail(){
@@ -643,14 +785,17 @@ function renderDetail(){
     '<div class="stamp" id="stamp" data-state="'+(r.state==='info'?'':r.state)+'">'+stampText(r.state)+'</div>'+
     '<div class="resbody"><div class="resline" id="resLine" data-state="'+(r.state==='info'?'':r.state)+'">'+esc(r.line)+'</div>'+
     '<div class="resrule" id="resSub">'+esc(r.sub||'')+'</div></div>'+
-    '<div class="resbtns"><a href="tel:0517228063">전화</a>'+
-    '<a class="k" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡</a></div>'+
-    '</div><div class="resfoot"><button class="ghost" id="resetOne">이 체크 지우기</button></div></div>';
+    (PUB ? '' : '<div class="resbtns"><a href="tel:0517228063">전화</a>'+
+    '<a class="k" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡</a></div>')+
+    '</div><div class="resfoot"><button class="ghost" type="button" id="copyResult">📋 내 체크 결과 복사</button>'+
+    '<button class="ghost" id="resetOne">이 체크 지우기</button></div></div>';
 
   h += '<p class="note" style="margin-top:12px">체크 결과는 참고용이며 진단이 아닙니다. 정확한 진단과 처방은 진료 시 진맥과 상담으로 확인합니다.</p>';
 
   wrap.innerHTML = h;
   el('#resetOne').onclick = ()=>{ store.clear(f.id); renderDetail(); window.scrollTo(0,0); };
+  const cpBtn = el('#copyResult');
+  if(cpBtn) cpBtn.onclick = ()=>copyWithFallback(resultText(f, store.get(f.id)), cpBtn);
   wrap.querySelectorAll('.item input').forEach(inp=>{
     inp.onchange = ()=>{ st.checks[inp.dataset.chk] = inp.checked; store.set(f.id, st); refreshResult(); };
   });
@@ -783,6 +928,7 @@ const TYPES = {
 };
 
 const conState = { i:0, ans:new Array(CQ.length).fill(null) };
+let lastConText = '';
 
 function conRender(){
   const onQuiz = document.body.dataset.con==='quiz';
@@ -864,6 +1010,15 @@ function conResult(){
                   && diffAx.every(a=>AXOF[a]() < 0.4);
   const T = TYPES[best];
   const leanP = pct(ax.lean, ax.heavy), heatP = pct(ax.heat, ax.cold), strongP = pct(ax.strong, ax.weak);
+  lastConText = ['체질 경향 자가체크 결과 ('+todayKR()+')', '',
+    neutral ? '경향이 뚜렷하지 않음' : best+' 경향'+(nearTie?' ('+second+' 경향도 비슷)':''),
+    neutral ? '답변이 여러 쪽에 고루 걸쳐 있어 한쪽으로 단정하기 어렵습니다.' : T.sum,
+    '',
+    '마른 편 '+leanP+'% · 통통한 편 '+(100-leanP)+'%',
+    '더운 편 '+heatP+'% · 찬 편 '+(100-heatP)+'%',
+    '기운 실한 편 '+strongP+'% · 허한 편 '+(100-strongP)+'%',
+    '',
+    '※ 참고용 경향입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 치료 방향이 달라집니다.'].join('\n');
   const close = second && Math.abs((ax[second]||0)-0)>=0; // placeholder to keep simple
   let h = '';
   if(neutral){
@@ -895,12 +1050,14 @@ function conResult(){
        '<h3 style="color:var(--warn)">꼭 기억해 주세요</h3>'+
        '<p style="margin:0;font-size:13.5px;line-height:1.65;color:#6d3a2c">이 결과는 <b>참고용 경향</b>입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 치료 방향이 달라집니다. 불편한 증상이 있으면 진료로 확인해 주세요.</p></div>';
   h += '<div class="cbtns">'+
-       '<a class="cbtn solid" href="tel:0517228063">전화로 상담</a>'+
-       '<a class="cbtn kakao" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡 채널 상담</a>'+
+       (PUB ? '' : '<a class="cbtn solid" href="tel:0517228063">전화로 상담</a>'+
+         '<a class="cbtn kakao" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡 채널 상담</a>')+
+       '<button class="cbtn" type="button" id="conCopy">📋 결과 복사</button>'+
        '</div>';
   h += '<div class="cbtns"><button class="cbtn" id="conAgain">다시 체크하기</button></div>';
   el('#conResult').innerHTML = h;
   el('#conAgain').onclick = conStart;
+  el('#conCopy').onclick = ()=>copyWithFallback(lastConText, el('#conCopy'));
   conRender();
   window.scrollTo(0,0);
 }
@@ -914,8 +1071,22 @@ el('#hdrBack').onclick = closeForm;
 (function init(){
   buildChips();
   renderList();
+  if(PUB) document.title = '증상·체질 자가체크';
   const p = new URLSearchParams(location.search);
   const tab = p.get('tab');
+  const itemRaw = p.get('item') || p.get('f') || p.get('i');
+  const f = findForm(itemRaw);
+  if(f && tab!=='constitution'){
+    setTab('symptoms', false);
+    openForm(f.id);
+    return;
+  }
+  if(itemRaw && !f){
+    /* 없는 항목으로 들어오면 목록에서 그 단어로 찾아준다 */
+    state.q = itemRaw;
+    const q = el('#q'); if(q) q.value = itemRaw;
+    filterList();
+  }
   setTab(tab==='constitution' ? 'constitution' : 'symptoms', false);
 })();
 </script>
