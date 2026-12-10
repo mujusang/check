@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가온자리한의원 | 증상·체질 자가체크</title>
+<meta name="description" content="부산 동래 가온자리한의원 환자용 자가체크. 26종 증상별 체크리스트와 1분 체질·몸 상태 경향 체크를 진료 전에 미리 살펴보세요. 참고용 안내입니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://check.gaonnarae.com/">
+<meta name="theme-color" content="#1f5145">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="가온자리한의원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="증상·체질 자가체크 | 가온자리한의원">
+<meta property="og:description" content="증상별 26종 체크리스트와 1분 체질 경향 체크. 진료 전에 미리 살펴보고 오시면 상담이 더 정확하고 빨라집니다.">
+<meta property="og:url" content="https://check.gaonnarae.com/">
+<meta property="og:image" content="https://check.gaonnarae.com/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="증상·체질 자가체크 — 가온자리한의원">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="증상·체질 자가체크 | 가온자리한의원">
+<meta name="twitter:description" content="증상별 26종 체크리스트와 1분 체질 경향 체크. 진료 전에 미리 살펴보세요.">
+<meta name="twitter:image" content="https://check.gaonnarae.com/og-1200x630.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f7f4ec;
+    --card:#fffefb;
+    --ink:#22252a;
+    --ink-2:#3d4248;
+    --muted:#767065;
+    --line:#e3dbcb;
+    --line-2:#efe9dc;
+    --brand:#1f5145;
+    --brand-2:#2d7a63;
+    --brand-soft:#e8f0ea;
+    --warn:#a8402f;
+    --warn-soft:#fbeee9;
+    --ok:#2f6f4f;
+    --ok-soft:#eaf3ec;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(40,32,18,.04), 0 10px 24px -18px rgba(40,32,18,.45);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(150,130,90,.10) 1px, transparent 0) 0 0/20px 20px,
+      var(--paper);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header.top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(247,244,236,.93);
+    -webkit-backdrop-filter:saturate(150%) blur(12px);
+    backdrop-filter:saturate(150%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:720px;margin:0 auto;padding:max(10px, env(safe-area-inset-top)) 16px 0}
+  .brand{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .brand .leaf{width:16px;height:16px;flex:none;color:var(--brand-2)}
+  .hdrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+  h1{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--brand)}
+  .hdrback{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:19px;line-height:1;color:var(--brand);align-items:center;justify-content:center;padding-bottom:3px}
+  body[data-view="detail"] .hdrback{display:inline-flex}
+  .hsub{margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+  .tabs{display:flex;gap:6px;padding:0 16px 10px;max-width:720px;margin:0 auto}
+  body[data-view="detail"] .notice,
+  body[data-view="detail"] .tabs,
+  body[data-view="detail"] .hsub{display:none}
+  body[data-view="detail"] h1{font-size:19px;margin-bottom:10px}
+  body[data-view="detail"] .top-in{padding-top:max(8px, env(safe-area-inset-top))}
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:54px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink-2);font-size:14px;font-weight:700;line-height:1.2;
+    box-shadow:var(--shadow);
+  }
+  .tab small{font-size:11px;font-weight:500;color:var(--muted)}
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tab[aria-selected="true"] small{color:#cfe2d9}
+
+  main{padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+
+  .notice{
+    display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;padding:11px 13px;
+    background:var(--brand-soft);border-radius:12px;color:#254d43;font-size:13px;line-height:1.5;
+  }
+  .notice b{font-weight:700}
+  .notice .ic{flex:none;font-size:14px;line-height:1.4}
+
+  /* ---------- search & chips ---------- */
+  .tools{margin-top:12px}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:13px;padding:0 13px;height:50px;box-shadow:var(--shadow);
+  }
+  .search svg{flex:none;opacity:.5}
+  .search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:16px;outline:none;padding:0}
+  .search input::placeholder{color:#9c968a}
+  .chips{display:flex;gap:7px;overflow-x:auto;margin:10px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+  @media (min-width:600px){.chips{flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0}}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    border-radius:999px;padding:8px 13px;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;gap:6px;
+  }
+  .chip .c{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip[aria-pressed="true"] .c{opacity:.9;background:#fff}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- list ---------- */
+  .cards{display:flex;flex-direction:column;gap:8px}
+  .card{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px;box-shadow:var(--shadow);
+  }
+  .card:active{transform:translateY(1px)}
+  .card .no{
+    flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:color-mix(in srgb, var(--cat) 12%, #fff);color:var(--cat);
+    font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .card .t{flex:1;min-width:0}
+  .card .nm{display:block;font-size:16.5px;font-weight:700;line-height:1.3}
+  .card .q{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .rt{flex:none;text-align:right;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+  .card .tag{font-size:11.5px;color:var(--muted);background:var(--line-2);border-radius:7px;padding:2px 7px}
+  .card .mini{font-size:11px;color:var(--muted)}
+  .card .mini.warn{color:var(--warn);font-weight:700}
+  .empty{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+  .listfoot{margin:18px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  /* ---------- detail ---------- */
+  body[data-tab="symptoms"][data-view="detail"] .pane-list{display:none}
+  body[data-view="list"] .pane-detail{display:none}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;margin:14px 0 10px;
+    font-size:14px;font-weight:700;color:var(--brand);
+    border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;
+  }
+  .dhead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .kicker{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--muted)}
+  .dhead h2{margin:6px 0 3px;font-size:23px;line-height:1.25;letter-spacing:-.02em}
+  .dhead .qq{font-size:14px;color:var(--ink-2)}
+  .intro{
+    margin:12px 0 0;padding:11px 13px;background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--cat, var(--brand-2));border-radius:10px;font-size:13.5px;color:var(--ink-2);
+  }
+  .grp{margin-top:14px}
+  .grp h3{
+    font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px 2px;letter-spacing:.01em;
+  }
+  .item{
+    display:flex;align-items:flex-start;gap:11px;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:13px 14px;margin-bottom:7px;cursor:pointer;min-height:52px;
+  }
+  .item input{position:absolute;opacity:0;width:1px;height:1px}
+  .item .box{
+    flex:none;width:23px;height:23px;border:2px solid #c9c1b0;border-radius:7px;margin-top:1px;
+    display:grid;place-items:center;transition:background .12s,border-color .12s;
+  }
+  .item .box::after{content:"";width:11px;height:6px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;transform:rotate(-45deg) translateY(-1px);opacity:0}
+  .item input:checked + .box{background:var(--brand-2);border-color:var(--brand-2)}
+  .item input:checked + .box::after{opacity:1}
+  .item input:focus-visible + .box{outline:2px solid var(--brand-2);outline-offset:2px}
+  .item .txt{font-size:15px;line-height:1.5}
+  .item:has(input:checked){background:var(--brand-soft);border-color:#c8dccf}
+
+  .srow{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:8px}
+  .srow .st{font-size:15px;line-height:1.5;margin-bottom:10px}
+  .opts{display:flex;gap:6px;flex-wrap:wrap}
+  .opt{
+    flex:1;min-width:70px;min-height:46px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);font-size:13.5px;line-height:1.3;padding:6px 4px;text-align:center;
+  }
+  .opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .yn{display:flex;gap:6px}
+  .yn button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:11px;font-size:14.5px;background:var(--card)}
+  .yn button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  .step{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:8px;cursor:pointer}
+  .step .sb{flex:none;font-size:11px;font-weight:800;color:var(--brand-2);letter-spacing:.04em;padding-top:2px}
+  .step .sc .h{font-size:14.5px;line-height:1.5}
+  .step .sc .b{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+  .step[data-done="1"]{background:var(--brand-soft);border-color:#c8dccf}
+
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:8px;overflow:hidden}
+  .gcard > button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;font-size:15px;font-weight:700;text-align:left}
+  .gcard .arw{color:var(--muted);transition:transform .15s}
+  .gcard[aria-expanded="true"] .arw{transform:rotate(90deg)}
+  .gcard .gbody{display:none;padding:0 14px 14px}
+  .gcard[aria-expanded="true"] .gbody{display:block}
+  .gcard .gbody ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.6}
+  .gcard .gbody li+li{margin-top:5px}
+
+  .verdict{margin-top:16px;padding:13px 14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--ink-2);line-height:1.6}
+  .verdict b{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;font-weight:700}
+  .note{font-size:12px;color:var(--muted);margin:7px 2px 0;line-height:1.6}
+
+  .result{
+    position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin-top:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 8px 28px -14px rgba(40,32,18,.45);padding:10px 12px 11px;
+  }
+  .resbox{display:flex;gap:12px;align-items:center}
+  .stamp{
+    flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-align:center;
+    font-size:11.5px;font-weight:800;line-height:1.15;background:var(--line-2);color:var(--muted);
+  }
+  .stamp[data-state="warn"]{background:var(--warn-soft);color:var(--warn);border:1.5px solid #efc8bd}
+  .stamp[data-state="ok"]{background:var(--ok-soft);color:var(--ok);border:1.5px solid #cbe2d2}
+  .resbody{flex:1;min-width:0}
+  .resline{font-size:16px;font-weight:800;color:var(--ink)}
+  .resline[data-state="warn"]{color:var(--warn)}
+  .resline[data-state="ok"]{color:var(--ok)}
+  .resrule{font-size:12px;color:var(--muted);margin-top:2px}
+  .resbtns{flex:none;display:flex;flex-direction:column;gap:5px}
+  .resbtns a{display:grid;place-items:center;min-width:56px;min-height:26px;border-radius:8px;font-size:11.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink-2);background:var(--card);padding:0 7px}
+  .resbtns a.k{background:#fee500;border-color:#fee500;color:#3c1e1e}
+  .resfoot{display:flex;justify-content:flex-end;margin-top:6px;padding-right:1px}
+  .ghost{font-size:12px;color:var(--muted);border:1px solid var(--line-2);background:transparent;border-radius:8px;padding:5px 9px}
+
+  /* ---------- constitution ---------- */
+  .cintro{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);margin-top:14px}
+  .cintro h2{margin:0 0 6px;font-size:20px;letter-spacing:-.02em;color:var(--brand)}
+  .cintro p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
+  .cintro ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;
+    background:var(--brand);color:#fff;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:.01em;
+  }
+  .btn-primary:active{transform:translateY(1px)}
+  .progress{display:flex;align-items:center;gap:10px;margin:16px 2px 12px;font-size:12px;color:var(--muted)}
+  .bar{flex:1;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brand-2);border-radius:99px;transition:width .2s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 16px;box-shadow:var(--shadow)}
+  .qcard .qno{font-size:12px;font-weight:800;color:var(--brand-2);letter-spacing:.04em}
+  .qcard h2{margin:6px 0 16px;font-size:20px;line-height:1.35;letter-spacing:-.01em}
+  .qopts{display:flex;flex-direction:column;gap:8px}
+  .qopt{
+    display:flex;align-items:center;gap:10px;width:100%;min-height:58px;text-align:left;
+    border:1px solid var(--line);border-radius:13px;background:var(--card);padding:13px 14px;font-size:15px;line-height:1.4;
+  }
+  .qopt .dot{flex:none;width:19px;height:19px;border:2px solid #c9c1b0;border-radius:50%}
+  .qopt[aria-checked="true"]{border-color:var(--brand-2);background:var(--brand-soft)}
+  .qopt[aria-checked="true"] .dot{border-color:var(--brand-2);background:var(--brand-2);box-shadow:inset 0 0 0 3px #fff}
+  .cresult{margin-top:16px}
+  .typecard{background:var(--brand);color:#fff;border-radius:var(--radius);padding:20px 18px}
+  .typecard .lab{font-size:12px;letter-spacing:.08em;color:#bfd8ce}
+  .typecard h2{margin:4px 0 2px;font-size:26px;letter-spacing:-.01em}
+  .typecard .desc{font-size:14px;color:#e3efe9;line-height:1.6}
+  .axis{margin-top:14px}
+  .axis .arow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:9px 2px 4px}
+  .axis .arow b{color:var(--ink-2);font-weight:700}
+  .axis .track{height:9px;border-radius:99px;background:var(--line-2);overflow:hidden;display:flex}
+  .axis .track i{display:block;height:100%}
+  .axis .track .l{background:#7fa9c9}
+  .axis .track .r{background:#d99a6c}
+  .cblock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+  .cblock h3{margin:0 0 8px;font-size:14px;color:var(--brand);letter-spacing:.01em}
+  .cblock ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.7}
+  .cblock li+li{margin-top:3px}
+  .cbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .cbtn{flex:1;min-width:130px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:13px;font-size:14.5px;font-weight:700;border:1px solid var(--line);background:var(--card);text-decoration:none}
+  .cbtn.solid{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cbtn.kakao{background:#fee500;border-color:#fee500;color:#3c1e1e}
+
+  /* ---------- footer ---------- */
+  footer.clinic{
+    margin:26px 0 0;padding:20px 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);font-size:13.5px;color:var(--ink-2);line-height:1.7;
+  }
+  footer.clinic .nm{font-size:16px;font-weight:800;color:var(--brand);letter-spacing:-.01em}
+  footer.clinic .row{margin-top:4px}
+  footer.clinic .row b{font-weight:700;color:var(--ink)}
+  footer.clinic .links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  footer.clinic .links a{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);
+  }
+  footer.clinic .links a span.s{font-weight:400;font-size:12px;color:var(--muted)}
+  footer.clinic .links a em{font-style:normal;color:var(--brand-2);font-weight:800}
+  .privacy{margin:12px 2px 0;font-size:12px;color:var(--muted);line-height:1.65}
+  .copy{margin-top:14px;font-size:11.5px;color:#9c968a}
+
+  @media (min-width:600px){
+    h1{font-size:24px}
+    .dhead h2{font-size:26px}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .card .q{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-tab="symptoms" data-view="list">
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-7 0-13 3-13 10 0 2 .7 3.6 1.8 4.8C11 15 15 12 20 11"/><path d="M4 21c1-4 3-7 6-9"/></svg>
+      <span>가온자리한의원 · 부산 동래</span>
+    </div>
+    <div class="hdrow"><button id="hdrBack" class="hdrback" aria-label="목록으로">‹</button><h1>증상·체질 자가체크</h1></div>
+    <p class="hsub">진료 전에 1분, 몸 상태를 미리 살펴보세요</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="자가체크 종류">
+    <button class="tab" id="tabSym" role="tab" aria-selected="true" aria-controls="paneSym" data-tab="symptoms">
+      증상별 자가체크<small>26종 · 240문항</small>
+    </button>
+    <button class="tab" id="tabCon" role="tab" aria-selected="false" aria-controls="paneCon" data-tab="constitution">
+      체질·몸 상태 경향<small>14문항 · 약 1분</small>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ 증상별 자가체크 ============ -->
+  <section id="paneSym" role="tabpanel" aria-labelledby="tabSym">
+    <div class="notice">
+      <span class="ic">🌿</span>
+      <span><b>참고용 자가체크입니다.</b> 체크 결과는 진단이 아니며, 정확한 진단과 처방은 진료 시 진맥과 상담으로 확인합니다.</span>
+    </div>
+
+    <div class="pane-list">
+      <div class="tools">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="q" type="search" placeholder="증상이나 질환 이름으로 찾기" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="meta"><span id="cnt"></span><span>불편한 부위부터 골라 보세요</span></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 말로 찾아보세요.</div>
+      <p class="listfoot">가온자리한의원 자가검진표(26종)의 문항과 판정 안내를 그대로 옮긴 참고용 도구입니다. 체크한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지지 않습니다.</p>
+    </div>
+
+    <div class="pane-detail" id="detail">
+      <div class="detail-in" id="detailIn"></div>
+    </div>
+  </section>
+
+  <!-- ============ 체질·몸 상태 경향 ============ -->
+  <section id="paneCon" role="tabpanel" aria-labelledby="tabCon" hidden>
+    <div id="conStart">
+      <div class="cintro">
+        <h2>내 체질, 간단히 살펴보기</h2>
+        <p>체형·더위와 추위·소화·수면·땀 등 14가지를 여쭙습니다. 1분이면 끝나고, 지금 내 몸이 어느 쪽으로 기울어 있는지 경향을 보여 드립니다.</p>
+        <ul>
+          <li>결과는 <b>참고용 경향</b>이며 체질을 확정하는 검사가 아닙니다.</li>
+          <li>같은 체질이라도 지금의 한열·허실에 따라 처방이 달라지므로, 정확한 감별은 <b>진맥과 문진</b>으로 확인합니다.</li>
+          <li>답변은 이 기기에만 저장되고 서버로 보내지 않습니다.</li>
+        </ul>
+        <button class="btn-primary" id="conStartBtn">체질 경향 체크 시작</button>
+      </div>
+    </div>
+
+    <div id="conQuiz" hidden>
+      <div class="progress"><span id="cProg">1 / 14</span><div class="bar"><i id="cBar" style="width:7%"></i></div></div>
+      <div class="qcard" id="qcard"></div>
+      <div style="display:flex;justify-content:center;margin-top:12px">
+        <button class="ghost" id="cPrev">‹ 이전 질문</button>
+      </div>
+    </div>
+
+    <div id="conResult" class="cresult" hidden></div>
+  </section>
+
+  <footer class="clinic">
+    <div class="nm">가온자리한의원</div>
+    <div class="row">부산 동래구 중앙대로1325번길 29, 4층 (온천동)</div>
+    <div class="row">진료 <b>평일 10:00–18:00</b> · <b>토 10:00–13:00</b> (예약제) · 일요일 휴무</div>
+    <div class="row">예약·문의 <a href="tel:0517228063"><b>051-722-8063</b></a></div>
+    <div class="links">
+      <a href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카카오톡 채널로 상담하기 <em>›</em></a>
+      <a href="https://mujusang.github.io/saju/?utm_source=check" target="_blank" rel="noopener">사주도사 — 오늘의 운과 7대 운 <span class="s">무료</span><em>›</em></a>
+      <a href="https://mujusang.github.io/herbal-safety/" target="_blank" rel="noopener">한약, 간에 괜찮을까요? <span class="s">연구 자료</span><em>›</em></a>
+    </div>
+    <p class="privacy">이 페이지의 체크 내용과 체질 체크 답변은 보내주신 휴대폰(브라우저) 안에만 저장되며, 어디로도 전송되지 않습니다. 기기 저장 기록을 지우면 함께 사라집니다.</p>
+    <div class="copy">본 페이지는 의학적 진단·처방이 아닌 참고용 안내입니다. © 가온자리한의원</div>
+  </footer>
+</main>
+
+<script>
+const DATA = {"categories":[{"key":"척추·관절","label":"척추·관절","color":"#2f6f5e"},{"key":"소화·내과","label":"소화·내과","color":"#b0742a"},{"key":"호흡·안이비","label":"호흡·안이비","color":"#2b6ea8"},{"key":"여성·비뇨","label":"여성·비뇨","color":"#a8436b"},{"key":"피부·소아","label":"피부·소아","color":"#a8563a"},{"key":"대사·만성","label":"대사·만성","color":"#7a5aa8"},{"key":"한방·기능성","label":"한방·기능성","color":"#8a7a2a"}],"forms":[{"id":"constipation","no":1,"name":"만성변비","question":"내가 만성변비인가?","category":"소화·내과","mode":"mixed","groups":[{"label":"1. 아래 중 해당되는 부분에 체크해주세요","items":["배변 시 과도한 힘을 주어야 한다","대변이 덩어리지거나 딱딱하다","배변 후 잔변감이 남아 보고나도 찝찝하다","배변시 항문과 직장이 막힌 느낌이 자주 든다","원활한 배변을 위해서 손을 이용하거나 비데를 사용하게된다 (손으로 배를 문지르거나, 항문을 자극하는 행동 등)","일주일에 2회 미만으로 대변을 본다"]}],"yesno":[{"id":"q2","label":"2. 최근 3개월 또는 그 이전부터 위 증상을 경험하셨나요?"},{"id":"q3","label":"3. 변비 치료를 위해서 변비약을 복용한 적 있나요?"}],"rule":{"kind":"countYesno","group":0,"min":2,"anyYes":["q2","q3"],"note":"1번 문항 2개 이상 + 2번 또는 3번 '예'"},"verdict":"1번 질문에 2개이상 체크하고 2번 또는 3번 질문에 ‘예’라고 체크하신분은 원장님께 상담을 받아보세요","diagram":{"title":"변의 모양과 상태","notes":["건강한 변","끊어지는 변","가늘고 긴 변","변비상태","변비중기","변비말기"]},"keywords":["변비","배변","화장실","잔변감","변비약","대변"]},{"id":"diabetes","no":2,"name":"당뇨병","question":"내가 당뇨병인가?","category":"대사·만성","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["목이 자주 마르고 침이 마른다","최근 소변보러 화장실 가는 횟수가 늘어났다","많이 먹어도 공복감이 있고 식욕이 생긴다","이유없이 체중이 줄고, 몸이 야위는 느낌이다","항상 나른하고 의욕이 없다","피부에 부스럼이나 습진, 무좀 등이 생긴다","시력에서 초점이 잘 안잡히는 증상이 있다","잇몸에 염증이 자주 발생하고 피가 잘 난다","부모님 중에 당뇨병이 있다"]}],"rule":{"kind":"count","min":3},"verdict":"이상의 질문에 3개 이상 체크하신 분은 원장님께 상담을 받아보세요","diagram":{"title":"당뇨병 합병증이 나타나는 부위","notes":["피부 — 가려움증 무좀 등","뇌 — 뇌졸중","눈 — 당뇨병성 망막증","간 — 간경변","소화기 — 복통 변비 구토 설사 등","혈관 — 협심증 심근경색 같은 혈관합병증","신경 — 당뇨병성 말초신경병증","발 — 발궤양","생식기 — 성기능장애","콩팥 — 당뇨병성 신병증"]},"keywords":["당뇨","혈당","목마름","소변","체중감소","합병증"]},{"id":"breast","no":3,"name":"유방암 자가진단","question":"유방암 자가진단","category":"여성·비뇨","mode":"steps","intro":"생리가 끝나고 일주일 전후 유방이 부드러워졌을 때 이상 여부를 잘 확인할 수 있습니다. 폐경인 여성은 매월 첫째날을 진단일로 정하시면 편리합니다","steps":[{"label":"STEP1","title":"거울 앞에 서서 자신의 유방을 보며 유방의 형태를 관찰합니다","text":"유방의 전체적인 윤곽, 좌우대칭여부, 유두와 피부의 함몰, 피부에 이상 등을 관찰합니다"},{"label":"STEP2","title":"양 손을 위로 올려 유방을 완전히 노출시킨 후 피부의 함몰여부를 관찰합니다","text":""},{"label":"STEP3","title":"검진하려는 유방쪽의 팔을 머리위로 올리고 반대쪽 가운데 세 손가락의 끝을 모아서 손가락 첫마디 바닥면으로 유방의 바깥쪽에서부터 시계방향으로 원형을 그리며 유두를 향하여 천천히 들어오면서 유방을 촉진합니다","text":"촉진은 유방을 약간 눌러서 비벼는 느낌으로 실시합니다 / tip. 촉진은 로션등을 이용하여 부드럽게 실시합니다 / tip. 반드시 쇄골위 아래부위와 겨드랑이 밑에서부터 검진합니다"},{"label":"STEP4","title":"유두를 꼭 짜서 분비물이 있는지 검사합니다","text":"속옷에 피가 묻었는지 살펴봅니다"},{"label":"STEP5","title":"겨드랑이에 멍울이 있는지 만져봅니다","text":""},{"label":"STEP6","title":"편하게 누운 상태에서 검사하는 쪽 어깨 밑에 수건을 접어서 받친 후에 검사하는 쪽 팔을 올리고 반대편 순으로 STEP3~5의 방법으로 검진합니다","text":""}],"rule":{"kind":"steps","total":6,"note":"확인한 단계 수를 세어 보여줍니다"},"verdict":"이상의 자가진단에서 이상이 발견될 경우 원장님께 상담을 받아보세요","diagram":{"title":"자가진단 순서","notes":["STEP1~6을 순서대로, 매월 같은 날 한 번"]},"keywords":["유방","가슴","멍울","자가진단","유방암","유두"]},{"id":"scoliosis","no":4,"name":"척추측만증","question":"내가 척추측만증인가?","category":"척추·관절","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["가족 중에 척추측만증이 한명이라도 있다","바른 자세로 서 있을때 좌우 어깨 높이가 비대칭이다","바른 자세로 서 있을때 어깨 견갑골의 한쪽이 더 튀어나와 보인다","바른 자세로 서 있을때 한쪽 갈비뼈가 더 튀어나와 보인다","허리를 구부렸을때 한쪽 등이 더 튀어나와 보인다","허리를 자주 삐끗하며, 골반이나 다리에 자주 통증이 있다","허리가 아파서 의자에 오래 앉아있지 못한다","좌우 골반높이가 다르고, 다리길이가 차이가 난다(신발 한쪽이 빨리 닳는다)","위 경우와 함께 가슴이 답답하고, 숨이 막힐 것같은 증세가 함께 있다"]}],"rule":{"kind":"count","min":1},"verdict":"이상의 질문에 체크하신 분은 원장님과 상담 후 알맞은 치료를 받으세요","diagram":{"title":"육안으로 살펴보는 척추측만증 증상","notes":["머리가 인체의 중심에서 벗어남","한쪽 어깨가 높다","한쪽 견갑골 내측 반대편에 비해 높다","척추가 들어져 보인다","좌우 팔과 몸통사이의 간격이 다르다","한쪽 엉덩이가 높다","[바로 서 있을때] 위의 모습이 보입니다","[허리를 구부렸을때] 한쪽 등이 더 튀어나와 보립니다"]},"keywords":["측만","척추","어깨높이","골반","등","자세"]},{"id":"ibs","no":5,"name":"과민성 장증후군","question":"내가 과민성 장증후군인가?","category":"소화·내과","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["복통이나 불쾌감이 배변후에 호전된다","복통이나 불쾌감과 동반해 배변횟수가 변한다. 하루에 4번이상 또는 4일에 한번 이하","복통이나 불쾌감이 있으며, 대변의 형태(굳기)가 너무 무르거나 딱딱해진다"]}],"rule":{"kind":"count","min":2,"note":"지난 3개월간 한달에 3번이상, 위의 3가지 증상 중 2가지 이상 나타나면 의심"},"verdict":"과민성 장 증후군으로 의심되시는 분은 원장님과 상담을 통해 적절한 진단 및 치료를 받으세요","reference":{"title":"기타 과민성 장증후군 증상 (참고)","items":["긴장하거나 스트레스를 받으면 복통이나 변의를 느낀다","식사후 바로 변의가 느껴 화장실을 간다","변의가 느껴지면 참기 힘들다","매운 것이나 찬 것을 먹으면 바로 설사를 한다","배에 가스가 차고 더부룩 하고 트름을 자주 한다","대변을 보고 나서도 시원하지 않고 잔변감이 남는다"]},"diagram":{"title":"과민성 장증후군은 세가지 유형이 있습니다","notes":["변비우세형","설사우세형","복통우세형"]},"keywords":["과민성","장","복통","설사","변비","가스","스트레스"]},{"id":"liver","no":6,"name":"간 건강","question":"나의 간은 건강한가?","category":"소화·내과","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["예전 같지 않게 아침에 일어나기 힘들고 극심한 피로나 권태감이 느껴진다","감자기 술이 약해지고 술이 깨는데 시간이 길어진다","우측 상복부가 답답하거나 불쾌감이 있다","여성의 경우 생리불순이 나타나고, 남성의 경우 성기능장애나 여성형유방이 된다","배에 복수가 차고 붓거나 또는 가스가 차서 격복하고 방귀를 자주 껸다","몸에 경련이 잘 일어난다","피부가 가렵다","대변이 흰색으로 나올 때가 있고, 소변 색이 진한 갈색을 띈다","손톱이 하얗게 변하고 세로 줄무늬가 생긴다","손바닥, 팔, 가슴 등의 부위에 붉은 반점이 나타난다","목이나 가슴, 배에 붉은 반점이 나타난다"]}],"rule":{"kind":"count","min":3},"verdict":"이상의 문항에서 세가지 이상 해당되면 원장님과 상담을 받으시길 바랍니다","diagram":{"title":"소리없이 진행되는 간질환","notes":["정상간","지방간 — 간내 과도한 지방(주로 중성지방)이 쌓여서 발생","간섬유화 — 간의 손상과 재생이 반복되는 과정","간경변 — 만성적인 염증으로 인해 정상적인 간 조직이 재생결절 등의 섬유화 조직으로 바뀌어 간의 기능이 저하되는 질환","그 밖에 급성간염, 만성간염"]},"keywords":["간","피로","술","복수","황달","간경변","지방간"]},{"id":"neck-disc","no":7,"name":"목디스크","question":"내가 목디스크인가?","category":"척추·관절","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["목부분이 뻐근하고 불편한 증상이 한달이 넘어갈 때","어깨와 뒷목이 결리는 느낌이 들 때","자고나면 뒷목 어깨 부분이 개운하지 않을때","목이 뒤로 잘 넘어가지 않을때","목 어깨통증과 눈침침함, 어지럼증, 두통이 동반할 때","목 뿐 아니라 어깨 팔 손으로 퍼지는 저림이나 통증이 나타날 때","기침이나 재채기를 하면 어깨 팔 손으로 퍼지는 저림이나 통증이 증가할 때","목을 뒤로 젖히거나 회전할 때 팔에서 손가락까지 저린 증상이 더 심해질 때","손가락 쥐는 힘이 약해질 때"]}],"rule":{"kind":"count","min":3},"verdict":"이상의 질문에 3개 이상 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"목디스크로 인해서 눌려진 신경에 따룬 팔과 손의 저림이나 통증 부위","notes":["경추 신경근이 눌린 높이에 따라 저림·통증 부위가 다르게 나타납니다"]},"keywords":["목","디스크","뻐근","저림","팔","손가락","거북목"]},{"id":"lumbar-disc","no":8,"name":"허리디스크","question":"내가 허리디스크인가?","category":"척추·관절","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["허리 통증이 2주 이상 지속된다","허리 통증으로 똑바로 누워있기 힘들다","허리 통증뿐 아니라 엉덩이, 다리쪽으로 저림이나 통증이 나타날 때","머리감거나 세수 등 허리숙이는 동작에서 통증이나 저림이 더 증가할 때","서있을 때보다 앉아있을때 허리 다리 통증이 더 심하다","배변시나 재채기를 하면 허리 엉덩이 다리쪽 저림이나 통증이 증가할 때","뒷꿈치를 들고 까치발로 서서 걸을때 통증이 있거나 잘 걸지 못할 때","바로 누운 자세에서 통증이 있는 다리를 들어올렸을때 80도까지 올리지 못하고 30~70도 정도에서 다리 저림이나 쑤심 힘빠짐 등이 나타날 때"]}],"rule":{"kind":"count","min":3},"verdict":"이상의 질문에 3개 이상 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"허리디스크로 인해서 눌려진 신경에 따른 다리와 발의 저림이나 통증 부위","notes":["L4 · L5 · S1 — 눌린 신경 높이에 따라 통증·저림·무감각 부위가 다릅니다"]},"keywords":["허리","디스크","다리저림","엉덩이","통증","좌골"]},{"id":"stenosis","no":9,"name":"척추관협착증","question":"내가 척추관협착증인가?","category":"척추·관절","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["허리를 구부리면 편하고, 펴면 아프다","오래걸으면 다리가 저리거나 무거워, 걷다 쉬다를 반복한다","엉치가 빠질듯이 아프고 다리의 감각이 무디다","계단을 내려갈 때 허리에 힘이 들어가고 다리가 당긴다","발바닥이 시리거나 감각이 떨어져서 땅을 밟고 걷기 힘들다","눕거나 앉았다 일어날때 허리 통증으로 한참 걸린다","날이 궂거나 추우면 통증이 악화되고, 따뜻하게 하면 통증이 덜하다","누워서 다리를 들때는 통증이 증가하지 않는다 (허리디스크와 차이점)"]}],"rule":{"kind":"count","min":3},"verdict":"이상의 질문에 3개 이상 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"꼬부랑 할머니 병, 척추관협착증","notes":["허리를 구부렸을때 통증이 완화되기 때문에 허리를 구부리고 다니시는 분들이 많습니다","조기에 치료받으시는게 좋습니다"]},"keywords":["협착","허리","걷다쉬다","다리","꼬부랑","엉치"]},{"id":"osteoarthritis","no":10,"name":"퇴행성관절염","question":"내가 퇴행성관절염인가?","category":"척추·관절","mode":"check","groups":[{"label":"초기","items":["계단을 내려올 때 통증을 느낀다","무릎을 구부렸다 폈다 할 때 힘든 경우가 있다"]},{"label":"중기","items":["집안 일을 하고 난 뒤 무릎이 붓고 아프다","걸을 때 무릎에서 소리가 나면서 아프다","울퉁불퉁한 길을 가면 주저앉고 싶다"]},{"label":"말기","items":["1주일에 3일 이상 자다가 무릎의 통증으로 깬 적이 있다","보행시 속도가 느리고 절뚝절뚝 걷는다","평지를 걸을 때도 아프다. 계단 오르내리기 힘들다","뻐끼리 부딪치는 느낌이 있다"]}],"rule":{"kind":"count","min":1,"note":"원문은 ‘체크하신 분’이 기준입니다"},"verdict":"이상의 질문에 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"퇴행성 관절염의 단계 (Kellgren-Lawrence grading scale)","notes":["1단계 — 관절간격이 좁아진 것을 의심","2단계 — 관절간격이 명확하게 좁아짐","3단계 — 뼈가 자라고 변형"]},"keywords":["무릎","관절염","퇴행성","계단","붓기","절뚝"]},{"id":"sinusitis","no":11,"name":"축농증","question":"내가 축농증인가?","category":"호흡·안이비","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["피로하고 기억이 잘 나지 않는다","머리가 맑지 않고 두통이 잦다","항상 코가 막히고 가래가 끓는다","콧물이 뒤로 목구멍으로 넘어간다","진득하고 누런색(또는 황록색)콧물이 10일 이상 지속된다","심하지 않지만 늘 가벼운 열이 있는 느낌이다","2~3주 만성적인 기침이 지속된다","얼굴부위가 눌리는 느낌이나 아프고, 윗니가 욱신욱신 아프다","입냄새가 심하다"]}],"rule":{"kind":"count","min":1},"verdict":"이상의 질문에 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"부비동(코 안쪽 공간)에 고름(농)이 쌓이는 축농증","notes":["부비동의 부위 — 이마굴, 벌집굴, 나비굴, 위턱굴","축농증으로 인한 두통 부위가 함께 나타납니다"]},"keywords":["축농증","코","콧물","두통","코막힘","냄새"]},{"id":"rhinitis","no":12,"name":"알레르기비염","question":"내가 알레르기비염인가?","category":"호흡·안이비","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["열은 없으나 콧물을 자주 풀고, 심한 재채기를 연달아 한다","코나 눈 주변 목안이 자주 가렵다","잘때 입으로 숨을 쉬고, 아침에 일어나면 코가 자주 막힌다","추워지거나 뜨거운 음식을 먹으면 콧물이 난다","코딱지가 자주 생겨 코에 손이 자주 간다","먼지나 꽃가루 등에 의해 재채기 콧물 가려움이 발작적으로 나타난다","눈 밑 다크서클이 심하거나 입냄새가 심하다","온도변화에 민감하게 반응한다(겨울철/환절기/)에어컨바람 등)","피로감을 호소하고, 산만하여 집중을 잘 못한다"]}],"rule":{"kind":"count","min":1},"verdict":"이상의 질문에 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"알레르기 비염을 방치하면 만성피로 중이염 축농증까지 발생합니다","notes":["알레르기 비염에서 이어지는 것 — 만성피로, 중이염, 축농증"]},"keywords":["비염","알레르기","재채기","콧물","코막힘","다크서클"]},{"id":"asthma","no":13,"name":"천식","question":"내가 천식인가?","category":"호흡·안이비","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["기침을 심하게 하며 쌕쌕거림이 나타나고, 쉽게 없어지지 않는다","기침감기에 자주 걸리고, 한번 걸리면 3주 이상 오래 지속된다","감기약 진통제 등을 복용한 후 숨이 가빠서 힘들었던 적이 있다","추운날 외출하면 기침이 나고 쌕쌕거리는 소리가 나며 가슴이 답답하다","계단을 오르거나 운동 후 숨이 차고 쌕쌕거리는 소리가 난다","밤에 잘때 똑바로 누워서 자면 가슴이 답답해서 옆으로 자면 편하다","콧물 재채기 코막힘 등 알레르기비염이나 피부 아토피 증상이 있다","공기가 탁하거나 찬 바람을 맞으면 기침 호흡곤란 답답한 증상 나타난다","가족 중에 위의 증상이 있는 사람이 있다"]}],"rule":{"kind":"count","min":1},"verdict":"이상의 질문에 체크하신 분은 원장님과 상담 후 알맞은 진단과 치료를 받으세요","diagram":{"title":"공기의 통로인 기도가 알레르기 반응으로 쉽게 수축되고 염증이 발생","notes":["증상 — 기침 / 호흡곤란 / 호흡시 쌕쌕거림","정상적인 기관지 — 평활근","천식발작 기관지 — 염증이 생기고 두꺼워진 벽, 평활근의 수축, 점액의 증가"]},"keywords":["천식","기침","쌕쌕","숨","호흡곤란","가슴답답"]},{"id":"hwabyung","no":14,"name":"화병","question":"내가 화병인가?","category":"한방·기능성","mode":"mixed","groups":[{"label":"1. 화병의 핵심 증상 (자주 나타나는 경우에 체크하세요)","items":["가슴이 답답하거나 숨이 막혀 힘들 때가 있다","얼굴과 가슴에서 열감을 느낀다","가슴에서 얼굴로 치밀어오르는 느낌이 있다","목이나 가슴에 뭉쳐있는 덩어리를 느낀다","억울하고 분한 마음이 많다","마음속에 응어리가 있고 분노가 치민다"]},{"label":"2. 화병관련 신체 증상","items":["가슴이 심하게 두근거릴 때가 있다","잠들기가 어렵거나, 깊이 못자고 자주 깬다","두통이나 어지럼증이 있다","입이나 목이 자주 마른다","식욕이 많이 떨어졌다"]},{"label":"3. 화병관련 심리 증상","items":["두려운 생각이 들거나 깜짝깜짝 놀랜다","이유없이 화가 나고 분노가 치민다","잡념이 많이 생긴다","삶이 허무하거나 우울하게 느껴진다","한숨을 자주 쉬게 된다"]}],"yesno":[{"id":"q4","label":"4. 증상과 관련된 원인이 되는 스트레스사건 또는 상황이 있다"},{"id":"q5","label":"5. 위의 증상으로 인해 일상생활, 대인관계, 직업적으로 고통을 받는다"}],"rule":{"kind":"groupYesno","groups":[{"g":0,"min":4},{"g":1,"min":2},{"g":2,"min":2}],"allYes":["q4","q5"],"note":"1번 4개 이상 · 2번 2개 이상 · 3번 2개 이상 + 4·5번 모두 ‘예’"},"verdict":"1번 질문에 4개이상, 2번 질문에 2개이상, 3번 질문에 2개이상 체크되면서 4번 5번 질문에서 ‘예’인 경우 원장님과 상담을 통해 적절한 진단 및 치료를 받으세요","diagram":{"title":"전중혈","notes":["양 젖꼭지 사이 정중간","눌러서 아픈지 확인해보세요"]},"keywords":["화병","분노","답답","울화","스트레스","전중혈"]},{"id":"acne","no":15,"name":"부위별 여드름","question":"부위별 여드름","category":"피부·소아","mode":"guide","intro":"피지분비 과다로 인해 피지선에 염증이 발생하는 여드름!! 만성 반복적으로 발생할 때는 내부장기의 불균형 및 잘못된 생활습관을 체크해야합니다","itemLabel":"아래 중 해당되는 부부과 비교해보세요","guideCards":[{"title":"이마 여드름","items":["사춘기 여드름에서 많이 발생","좁쌀형 여드름이 다발","폐와 심장의 열이 있는 경우(스트레스) 맵고 자극적인 음식으로 인한 위장의 열과 관련","오염된 모자나 모발에 의한 자극과 연관"]},{"title":"코 여드름","items":["피지분비가 많은 부위","통증이 심하고 형태가 큰 여드름 잘 발생","음식습관 소화력저하 등과 관련하여 비위 소화기와 관련","지저분한 손으로 볼랙헤드를 짜다가 발생하는 2차감염 조심"]},{"title":"볼 여드름","items":["청소년 성인기에 많이 발생","여드름자국 흉터가 잘 남는 부위","과로 스트레스와 관련된 간과 쓸개 & 젖은 소화불량과 관련된 위와 장과 관련","안면의 화장품, 잘못된 세안 침구류오염 등과 연관"]},{"title":"입아래 / 턱 여드름","items":["성인 여드름에서 많아 발생","화농이 잘되고 흉터 색소가 잘 남는 부위","장과 관련된 체내독소가 많은 경우","자궁 난소 등 생식기와 방광 신장 등 비뇨기와 관련","남성은 면도기와도 연관"]},{"title":"가슴 / 등 여드름","items":["두꺼운 피부에 피지선이 많이 발달된 부위","부위가 넓고 색소침착이 잘 남는 부위","폐와 심장, 소화기 문제로 오르는 열과 관련","옷감이나 액세서리 등의 반복적인 피부접촉 유분과다한 바디로션 및 화장품 등과 연관"]}],"rule":{"kind":"guide"},"verdict":"원장님과 상담을 통하여 반복되는 여드름의 정확한 원인을 진단, 적절한 치료를 받으세요","keywords":["여드름","피지","이마","코","볼","턱","등"]},{"id":"myoma","no":16,"name":"자궁근종","question":"내가 자궁근종인가?","category":"여성·비뇨","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["갑자기 심한 생리통이 생기거나 점점 심해지고 있다","생리통이 생리 전부터 시작하여 생리가 끝난 후에도 통증이 지속된다","생리기간이 아닌데도 골반통이나 허리 통증이 지속된다","생리량이 상당히 많고 덩어리가 나온다","생리 기간이 불규칙적이다","생리 시기가 아닌데도 부정출혈이 있다","생리전후로 심한 피부트러블을 겪는다","성관계시 성교통이 심하고 골반통이 있다","아랫배가 자주 나오고 딱딱한 흑이 만져진다","장에 가스가 차서 압박감을 느끼고 대소변이 시원하지 않다(변비 또는 소변이 잦고 잔뇨감)","이유없는 빈혈증상(눈 앞이 어지럽거나 캄캄, 피로감과 짜증, 머리카락빠짐 등)이 나타난다"]}],"rule":{"kind":"count","min":3,"note":"원문은 ‘체크가 많이 된 경우’로 정량 기준이 없습니다. 앱에서는 3개 이상을 기준으로 표시합니다."},"verdict":"상기항목에 체크가 많이 된 경우 원장님과 상담을 통해 정확한 진단 및 적절한 치료를 받으세요","diagram":{"title":"자궁근종 — 자궁 평활근에서 유래되는 양성종양","notes":["유경성근종 / 점막하근종 / 장막하근종 / 근층내 근종 / 유경성 점막하근종","자궁근종이 발생할 가능성이 높습니다 — 피임약이나 진통제를 장기간 복용한 적이 있는 경우 / 인터넷 사용을 많이 하는 경우 / 40대 이후면서 성경험이 없는 경우 / 스트레스를 많이 받고 예민한 경우"]},"keywords":["자궁","근종","생리통","생리량","부정출혈","빈혈"]},{"id":"bph","no":17,"name":"전립선비대증","question":"내가 전립선비대증인가?","category":"여성·비뇨","mode":"score","scoreOptions":[{"label":"전혀 없다","v":0},{"label":"5번 중1번","v":1},{"label":"5번 중2번","v":2},{"label":"5번 중3번","v":3},{"label":"5번 중4번","v":4},{"label":"항상 그렇다","v":5}],"groups":[{"label":"아래 중 해당되는 부분에 체크해주세요 (증상 정도에 따라 점수를 고르세요)","items":["배뇨 후 시원하지 않고 소변이 남아있는 느낌을 받는다","배뇨 후 2시간이 채 지나기 전에 또 소변을 보러 간다","배뇨 중 오줌줄기가 끊어졌다가 다시 힘을 주야 나오게 된다","소변이 마려울 때 참기 힘든 경우가 있었다","배뇨 시 소변 줄기가 약하다고 느낀 경우가 있었다","소변이 마려운데 나오지 않고 한참 기다려야 나온다"]}],"scoreLast":{"label":"밤에 자는 동안 몇 차례나 깨어서 소변을 보는가?","options":[{"label":"없다(0)","v":0},{"label":"1회(1)","v":1},{"label":"2회(2)","v":2},{"label":"3회(3)","v":3},{"label":"4회(4)","v":4},{"label":"5회(5)","v":5}]},"rule":{"kind":"score","min":8,"note":"문항 점수를 모두 합산"},"verdict":"상기항목의 점수를 합쳐서 8점 이상이 나오면 원장님과 상담을 통해 적절한 치료를 받아보세요","diagram":{"title":"중년 이상의 남성에서 방광의 배출장애를 나타내는 하부요로 증상을 통칭하는 “전립선비대증”","notes":["비대해진 전립선이 요도를 압박합니다","1단계 — 빈뇨 지연뇨 세뇨","2단계 — 잔뇨감 심한 경우 소변이 안나올때도 있다","3단계 — 잔뇨량이 증가하여 신장으로 역류 됨"]},"keywords":["전립선","소변","빈뇨","야간뇨","남성","배뇨"]},{"id":"precocious","no":18,"name":"성조숙증","question":"우리아이 성조숙증일까?","category":"피부·소아","mode":"check","intro":"만9세~10세 이전의 남아 / 만8세~10세 이전의 여아","groups":[{"label":"남녀공통","items":["머리와 얼굴 피부에 기름기가 많아지고 벌써 여드름이 생겨요","키가 갑자기 컸어요 (6개월에 4cm 이상)","또래에 비해 조숙해보여요","엄마, 아빠 중에 키가 일찍 크고 일찍 멈추는 경우가 있었어요","출생 이후 에기가 빨리 나가거나, 빨리 걷고, 빨리 말하는 등 성장발육이 빨랐어요","또래에 비해서 통통해 체중이 많이 나가고 지방이 많아요","음모와 겨드랑이 털이 자라기 시작했어요"]},{"label":"남자아이","items":["고환이 커지고 음경이 길어지며 착색되기 시작했어요 [만 9세 이전]","목젖이 나오고 목소리가 변하기 시작했어요 (변성기)","머리 냄새나 겨드랑이 냄새가 나기 시작한다","얼굴에 수염이 나기 시작한다 [만 10세 이전]"]},{"label":"여자아이","items":["가슴 몽우리가 잡히고 움직이거나 만질때 아파요 [만 8세 이전]","벌써 생리가 시작되는 것 같아요 [만 10세 이전]","냉대하같은 분비물이 발생하기 시작한다","겨드랑이 냄새가 나기 시작한다"]}],"rule":{"kind":"count","min":3},"verdict":"상기항목에서 3가지 이상에 해당되는 경우 원장님과 상담을 통해 정확한 진단과 적절한 치료를 받으세요","keywords":["성조숙","아이","키","사춘기","초경","변성기"]},{"id":"sanhupung","no":19,"name":"산후풍","question":"내가 산후풍인가?","category":"여성·비뇨","mode":"check","groups":[{"label":"관절 통증","items":["손가락 관절마디가 아침이면 뻣뻣해서 주먹을 쥐기 힘들다","손목 관절이 보통 때와는 달리 몹시 아프다","무릎 앞쪽에 힘이 없고 굽혔다 펴기 힘들다","목 어깨가 뭉치고 뻐근하다","허리 아래 엉치가 아프고 저리다"]},{"label":"땀과 관련","items":["조금만 움직여도 땀이 줄줄 흐른다","땀이 나면 몸이 더욱 시리다","땀이 나면서 기운이 빠진다","붓기가 잘 안빠지고 몸이 무겁게 느껴진다"]},{"label":"추위 시림 관련","items":["오한이 든 것 처럼 보통때보다 추위를 더 느낀다","찬바람이 뼛속까지 들어간 느낌이다","머리나 안면, 치아 부위가 시리다","각 관절(허리 엉치 어깨 손목 등)이 시리고 바람이 든 것 같다","몸 반쪽만, 특정 부위만 시리거나 저리다"]},{"label":"심리 상태 관련","items":["심리적으로 예민해져있다","식욕이 크게 떨어졌다","쉽게 피곤해지고 의욕이 없다","아이 돌보는 것마저 힘들고 귀찮다","나의 고통을 가족들이 이해 못하고 있다"]}],"rule":{"kind":"count","min":3},"verdict":"상기문항에서 3가지 이상 해당되시면 원장님과 상담후 정확한 진단과 적절한 치료를 받으세요","diagram":{"title":"산후조리에서 중요한 것은","notes":["1) 늘어난 자궁을 수축, 노폐물과 오로를 잘 빼주어 건강한 자궁환경으로 만들어주는 것","2) 느슨해지고 틀어진 골반을 균형잡힌 골반으로 복구시켜주는 것"]},"keywords":["산후","산후풍","출산","오한","시림","땀"]},{"id":"visceral-fat","no":20,"name":"내장비만","question":"내가 내장비만인가?","category":"대사·만성","mode":"check","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["6개월 이내 급격하게 뱃살이 찌고 허리가 굵어졌다","윗배가 나왔다","허리선이 거의 없다","고지방 고탄수화물 식사를 즐긴다","야식이나 간식을 즐긴다","담배나 술을 즐긴다","항상 피곤하다","걷기를 싫어하고 운동량이 적다","단 것,짠 것을 좋아하며 자극적인 반찬을 좋아한다","스트레스를 받으면 무언가 계속 먹고싶어진다","몸에 꽉 끼는 속옷을 자주 입는다"]}],"rule":{"kind":"count","min":5},"verdict":"이상의 질문에 5개 이상 체크하신 분은 원장님께 상담을 꼭 받아보세요","diagram":{"title":"이런 분들도 내장비만을 조심하셔야합니다","notes":["배는 나왔는데 옆구리 살을 잡았을때 2cm미만인 경우 (오히려 2cm이상 두둑하게 잡히면 피하지방이 많은 것)","팔다리는 가는데 배만 많이 나온 거미형체형인 경우 (배만 나온 마른 비만형)"]},"keywords":["비만","뱃살","내장","야식","복부","다이어트"]},{"id":"menopause","no":21,"name":"갱년기증후군","question":"내가 갱년기증후군인가?","category":"여성·비뇨","mode":"score","scoreOptions":[{"label":"없다","v":0},{"label":"가끔","v":1},{"label":"보통","v":2},{"label":"심함","v":3}],"groups":[{"label":"아래 중 해당되는 부분에 체크해주세요 (증상 정도에 따라 점수를 고르세요)","items":[{"text":"얼굴과 목이 확 달아오른 적이 있다","pts":[0,4,8,12]},{"text":"땀이 많이 난다","pts":[0,2,4,6]},{"text":"밤에 잠이 잘 안온다","pts":[0,2,4,6]},{"text":"신경이 예민해지고 짜증이 난다","pts":[0,2,4,6]},{"text":"우울한 느낌이 들 때가 있다","pts":[0,1,2,3]},{"text":"한기증이 난다","pts":[0,1,2,3]},{"text":"쉽게 피로하고 전신에 힘이 없다","pts":[0,1,2,3]},{"text":"관절과 근육에 통증을 느낀다","pts":[0,1,2,3]},{"text":"머리가 자주 아프고 이명현상이 생긴다","pts":[0,1,2,3]},{"text":"이유없이 가슴이 두근거리고 불안하다","pts":[0,1,2,3]},{"text":"질 건조감이 느껴지고 분비물이 감소","pts":[0,1,2,3]}]}],"rule":{"kind":"score","min":15,"note":"문항 점수를 모두 합산"},"verdict":"상기항목의 점수를 합해서 15점 이상이 나오면 원장님과 상담을 통해 적절한 치료를 받아보세요","diagram":{"title":"갱년기 증후군을 방치할 경우에는","notes":["급격한 노화","골다공증","고지혈증","동맥경화 등 심혈관질환"]},"keywords":["갱년기","폐경","홍조","식은땀","불면","우울"]},{"id":"shoulder","no":22,"name":"어깨통증 감별","question":"나의 어깨통증은 무슨 병일까?","category":"척추·관절","mode":"guide","intro":"","guideCards":[{"title":"오십견(동결견)","items":["팔을 옆과 앞으로 드는데 어렵고 점차 모든 방향으로 움직이지 못하며 통증이 심하다"]},{"title":"어깨충돌증후군","items":["팔을 옆으로 벌려90도 정도 들어올릴때 심한 통증을 느끼거나 팔을 들어올리기 힘들다"]},{"title":"석회화건염","items":["지속적인 어깨 통증, 밤에 증상 악화","어깨에서 통증이 시작하며 점차 팔이나 목으로 증상이 퍼진다"]},{"title":"회전근개파열","items":["특정 방향으로 팔을 들어올릴 때에만 어깨 통증을 느끼고, 팔을 완전히 들어올리려면 힘이 빠져 들지 못한다"]},{"title":"퇴행성 어깨 관절염","items":["어깨 통증과 관절 부위의 붓기가 잦다","어깨를 들어 올리는 모든 각도에서 통증이 발생한다"]},{"title":"어깨 습관성 탈구","items":["습관적으로 어깨가 빠질 것 같은 불안감을 느끼고","특하고 어깨가 빠지는 증상이 잦다"]}],"rule":{"kind":"guide"},"verdict":"어깨가 아픈 원인은 다양합니다. 원장님과 상담을 통해 정확한 진단과 적절한 치료를 받으세요","keywords":["어깨","오십견","회전근개","석회","충돌","탈구","통증"],"uiHint":"해당되는 유형을 눌러 원문 설명을 확인하세요"},{"id":"atopy","no":23,"name":"아토피피부염","question":"우리아이가 아토피피부염인가?","category":"피부·소아","mode":"check","groups":[{"label":"주요 진단 기준","items":["피부 소양증(가려움증)","특징적인 피부염의 모양 및 부위 — 2세 미만: 얼굴, 몸통, 팔다리 바깥 펼쳐진 부위의 습진 / 2세 이상: 얼굴, 목, 팔다리 안쪽 접힌 부위의 습진","천식, 알레르기 비염, 아토피 피부염의 개인 및 가족력"]},{"label":"보조 진단 기준","items":["피부건조증","백색 비강진","눈 주위의 습진성 병변 혹은 색소침착","귀 주위의 습진성 병변","구순염(입술 가려움 건조 균열 부종 등)","손과 발의 비특이적인 습진","두피 인설(비듬 각질)","모공 주위 피부의 두드러짐","유두 습진","땀을 흘릴 경우의 가려움증","백색 피부묘기증(긁으면 하얗게 변함)","피부단자시험 양성반응","혈청 면역글로불린(IgE)의 증가","피부 감염의 증가"]}],"rule":{"kind":"twoGroup","majorG":0,"majorMin":2,"minorG":1,"minorMin":4,"note":"주요 2가지 이상 + 보조 4가지 이상"},"verdict":"주요진단기준 2가지 이상과 동시에 보조진단기준 4가지 이상에 체크하신 분은 원장님과 상담받아보세요","diagram":{"title":"습진성으로 나타나는 만성 염증성 피부질환인 아토피","notes":["습진성피부질환의 특징증상 — 가려움 발진, 홍반 부종, 인설, 가피, 소수포, 진물, 태선화, 색소침착"]},"keywords":["아토피","피부","가려움","습진","아이","발진"]},{"id":"eohyeol","no":24,"name":"어혈병","question":"내가 어혈병인가?","category":"한방·기능성","mode":"check","intro":"몸안에 어혈이 여러 가지 원인으로 제대로 순환하지 못하고 일정한 부위에 몰려서 생긴 병증을 말합니다","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["얼굴색이 검고 절다","눈밑이 푸르거나 검다","시시로 코피가 남","입술 혜 색이 질고 자주붓이다","고정된 한 부위가 쑤시고 아프다","이유없이 여기저기 멍이 잘 든다","고정된 한 부위가 저린 증상이 오래간다","옆구리 아랫배가 종종 아프다","복부에 덩어리처럼 뭉치진 것이 만져진다","생리통 생리불순이 심하다","대변색이 검게 나올때가 있다","생리 때가 아닌데 자궁에서 출혈이 있다","증상들이 낮에는 편하다가 밤만 되면 통증으로 잠들기 힘들 정도이다","교통사고 타박상 염좌등 다친 병력이 있다","제왕절개 수술 출산등의 경험이 있다"]}],"rule":{"kind":"count","min":3,"note":"원문은 ‘해당되는 부분이 많으신 경우’로 정량 기준이 없습니다. 앱에서는 3개 이상을 기준으로 표시합니다."},"verdict":"이상의 항목에 해당되는 부분이 많으신 경우 원장님과 상담을 받으시길 바랍니다","diagram":{"title":"어혈병은 이런 경우에 많이 나타납니다","notes":["생리임신출산 등 여성질환","만성통증질환","교통사고후유증 등 타박사고로 인한 질환","각종 수술이후 나타난 여러 증상"]},"keywords":["어혈","멍","저림","수술","교통사고","생리"]},{"id":"damum","no":25,"name":"담음병","question":"내가 담음병인가?","category":"한방·기능성","mode":"check","intro":"몸안에 체액이 여러 가지 원인으로 제대로 순환하지 못하고 일정한 부위에 몰려서 생긴 병증을 말합니다","groups":[{"label":"아래 중 해당되는 부분에 체크해주세요","items":["두통","어지럼증","머리가 맑지 않음","눈밑다크서클","귀에서 소리가 남","항상 목에 가래가 낀 듯 답답함","가래끓는 기침","가슴답답 두근거림","이유없이 깜짝 잘 놀람","소화불량(더부룩 트름 신물)","배에서 소리가 남","메스껍고 토할 것 같음","차멀미 배멀미 심함","대변이 묽고 끈끈함","팔다리에 힘이 없다","피부가 가렵다","자주 피곤함","습관적으로 물 음료수를 자주 마신다","평소 인스턴트 고기 밀가루음식등을 자주 먹는다","최근에 살이 갑자기 찌거나 빠진 적이 있다"]}],"rule":{"kind":"count","min":3,"note":"원문은 ‘해당되는 부분이 많으신 경우’로 정량 기준이 없습니다. 앱에서는 3개 이상을 기준으로 표시합니다."},"verdict":"이상의 항목에 해당되는 부분이 많으신 경우 원장님과 상담을 받으시길 바랍니다","diagram":{"title":"담음병은 이런 경우에 많이 나타납니다","notes":["식습관이 밀가루 인스턴트 위주인 경우","운동부족으로 쉽게 체중증가 하는 분","만성 소화불량에 시달리는 분","오랜 두통 어지럼증 으로 고생하는 분"]},"keywords":["담음","가래","어지럼","소화불량","멀미","두통"]},{"id":"bodytype","no":26,"name":"체형","question":"당신의 체형은 어떻습니까?","category":"척추·관절","mode":"guide","intro":"바르지 못한 체형은 만성적인 통증의 원인이 됩니다","guideCards":[{"title":"정상체형","items":["척추가 s자 형태의 만곡을 잘 유지함","귀 어깨 고관절 무릎 발목이 일직선"]},{"title":"요추전만","items":["골반의 전방경사","요추의 전만이 과도함 (배가 나옴)","무릎의 과신전"]},{"title":"흉추후만","items":["키가 줄어듬","흉추의 후만이 과도함 (가슴이 꺼짐)","고개가 앞으로 빠짐 (거북목증후군)","등이 둥글고 어깨가 앞으로 말림 (라운드숄더증후군)"]},{"title":"흉추후만-요추전만","items":["흉추후만· 요추전만이 과도함","경추의 과신전","골반의 전방경사","무릎의 과신전"]},{"title":"편평등","items":["고개가 앞으로 빠짐","흉추상부굴곡 & 하부압착선","요추 일직선 (일자허리)","골반의 후방경사","무릎의 과신전"]},{"title":"swayback","items":["고개가 앞으로 빠짐","흉추의 후만 (등이 뒤로 정향짐)","요추편평화 (일자허리)","골반의 후방경사 및 중심선 앞으로 이동 (배가나옴)","고관절 무릎의 과신전"]}],"rule":{"kind":"guide"},"verdict":"원장님과 상담을 통해 본인의 정확한 체형을 진단받고, 알맞은 치료와 운동으로 바로 잡아보세요","keywords":["체형","자세","거북목","라운드숄더","골반","일자허리"],"uiHint":"해당되는 체형을 눌러 특징을 확인하세요"}]};
+</script>
+<script>
+/* ================= 공통 ================= */
+const el = s => document.querySelector(s);
+const elAll = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const CATS = DATA.categories;
+const catColor = {};
+CATS.forEach(c=>catColor[c.key]=c.color);
+const FORMS = DATA.forms;
+const byId = {};
+FORMS.forEach(f=>byId[f.id]=f);
+
+const KEYP = 'gcheck_';
+const store = {
+  get(id){ try{ return JSON.parse(localStorage.getItem(KEYP+id)||'{}')||{}; }catch(e){ return {}; } },
+  set(id,o){ try{ localStorage.setItem(KEYP+id, JSON.stringify(o)); }catch(e){} },
+  clear(id){ try{ localStorage.removeItem(KEYP+id); }catch(e){} }
+};
+
+/* 탭 */
+function setTab(name, push){
+  const isCon = name==='constitution';
+  el('#paneSym').hidden = isCon;
+  el('#paneCon').hidden = !isCon;
+  el('#tabSym').setAttribute('aria-selected', String(!isCon));
+  el('#tabCon').setAttribute('aria-selected', String(isCon));
+  document.body.dataset.tab = isCon?'constitution':'symptoms';
+  if(!isCon) document.body.dataset.view = 'list';
+  const url = isCon ? '?tab=constitution' : '?tab=symptoms';
+  if(push!==false){
+    try{ history.replaceState(null,'',url); }catch(e){}
+  }
+  window.scrollTo(0,0);
+}
+el('#tabSym').onclick = ()=>setTab('symptoms');
+el('#tabCon').onclick = ()=>setTab('constitution');
+
+/* ================= 증상별 자가체크 ================= */
+const state = { cat:'전체', q:'', active:null };
+const itemId = (gi,ii)=>'g'+gi+'i'+ii;
+const countItems = f => (f.groups||[]).reduce((n,g)=>n+g.items.length,0);
+
+function evaluate(f, st){
+  const checks = st.checks||{}, yes = st.yes||{}, scores = st.scores||{};
+  const gcount = gi => ((f.groups&&f.groups[gi])?f.groups[gi].items:[]).filter((_,ii)=>checks[itemId(gi,ii)]).length;
+  const total = (f.groups||[]).reduce((n,g,gi)=>n+gcount(gi),0);
+  const r = f.rule || {kind:'guide'};
+
+  if(f.mode==='score'){
+    let sum = 0;
+    (f.groups||[]).forEach((g,gi)=>g.items.forEach((it,ii)=>{ sum += Number(scores[itemId(gi,ii)]||0); }));
+    if(f.scoreLast) sum += Number(scores['last']||0);
+    return { state: sum>=r.min ? 'warn' : 'ok', kind:'score',
+      line: sum>=r.min ? '상담해 보세요' : '기준에 해당하지 않습니다',
+      sub: '합계 '+sum+'점'+(r.min?' · 기준 '+r.min+'점 이상':'') };
+  }
+  if(f.mode==='steps'){
+    const totalSteps = (f.steps||[]).length;
+    const done = Object.keys(st.steps||{}).filter(k=>st.steps[k]).length;
+    return { state:'info', kind:'steps',
+      line: done===totalSteps ? '확인 완료 ('+totalSteps+'단계)' : done+' / '+totalSteps+'단계 확인',
+      sub: done===totalSteps ? '이상이 느껴지는 부분이 있으면 상담해 보세요' : '단계를 하나씩 확인해 보세요' };
+  }
+  if(f.mode==='guide'){
+    return { state:'info', kind:'guide', line:'안내용 항목입니다', sub:'해당되는 유형을 눌러 설명을 확인하세요' };
+  }
+  if(r.kind==='count'){
+    const met = total >= r.min;
+    return { state: met?'warn':'ok', kind:'count',
+      line: met ? '상담해 보세요' : '기준에 해당하지 않습니다',
+      sub: '체크 '+total+'개 · 기준 '+(r.min>1?r.min+'개 이상':'1개 이상') };
+  }
+  if(r.kind==='countYesno'){
+    const yesMet = (r.anyYes||[]).some(k=>yes[k]==='예');
+    const met = gcount(r.group) >= r.min && yesMet;
+    return { state: met?'warn':'ok', kind:'count',
+      line: met ? '상담해 보세요' : '기준에 해당하지 않습니다',
+      sub: '문항 '+gcount(r.group)+'개 / 기준 '+r.min+'개 이상'+(yesMet?' · 문진 ‘예’ 있음':'') };
+  }
+  if(r.kind==='groupYesno'){
+    const gs = r.groups.map(x=>({min:x.min, got:gcount(x.g)}));
+    const gsMet = gs.every(x=>x.got>=x.min);
+    const yesMet = (r.allYes||[]).every(k=>yes[k]==='예');
+    const met = gsMet && yesMet;
+    return { state: met?'warn':'ok', kind:'count',
+      line: met?'상담해 보세요':'기준에 해당하지 않습니다',
+      sub: gs.map((x,i)=>(i+1)+'번 '+x.got+'/'+x.min).join(' · ')+' · 4·5번 '+(yesMet?'예':'미충족') };
+  }
+  if(r.kind==='twoGroup'){
+    const major = gcount(r.majorG), minor = gcount(r.minorG);
+    const met = major>=r.majorMin && minor>=r.minorMin;
+    return { state: met?'warn':'ok', kind:'count',
+      line: met?'상담해 보세요':'기준에 해당하지 않습니다',
+      sub: '주요 '+major+'개('+r.majorMin+'개 이상) · 보조 '+minor+'개('+r.minorMin+'개 이상)' };
+  }
+  return { state:'info', line:'', sub:'' };
+}
+const stampText = s => s==='warn' ? '상담<br>권장' : s==='ok' ? '기준<br>미해당' : '안내';
+
+function buildChips(){
+  const wrap = el('#chips');
+  const all = ['전체'].concat(CATS.map(c=>c.key));
+  wrap.innerHTML = all.map(k=>{
+    const color = k==='전체' ? '#22252a' : catColor[k];
+    return '<button class="chip" data-cat="'+k+'" aria-pressed="'+(k===state.cat)+'" style="color:'+(k===state.cat?'#fff':color)+'">'+
+      (k==='전체'?'':'<span class="c"></span>')+k+
+      '<span style="opacity:.6;font-size:12px">'+(k==='전체'?FORMS.length:FORMS.filter(f=>f.category===k).length)+'</span></button>';
+  }).join('');
+  wrap.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; buildChips(); renderList(); });
+}
+
+function renderList(){
+  const wrap = el('#cards');
+  wrap.innerHTML = FORMS.map(f=>{
+    const st = store.get(f.id);
+    const r = evaluate(f, st);
+    const tags = f.mode==='score' ? '점수' : f.mode==='steps' ? '단계' : f.mode==='guide' ? '안내' : '체크';
+    const cnt = (f.mode==='check'||f.mode==='mixed') ? countItems(f)+'문항' : '';
+    const warn = (r.state==='warn');
+    return '<button class="card" data-id="'+f.id+'" style="--cat:'+catColor[f.category]+'">'+
+      '<span class="no">'+String(f.no).padStart(2,'0')+'</span>'+
+      '<span class="t"><span class="nm">'+esc(f.name)+'</span><span class="q">'+esc(f.question)+'</span></span>'+
+      '<span class="rt"><span class="tag">'+esc(tags)+'</span><span class="mini'+(warn?' warn':'')+'">'+cnt+(warn?' · 상담권장':'')+'</span></span>'+
+      '</button>';
+  }).join('');
+  wrap.querySelectorAll('.card').forEach(b=>b.onclick=()=>openForm(b.dataset.id));
+  filterList();
+}
+
+function filterList(){
+  const q = state.q.trim().toLowerCase();
+  let n = 0;
+  elAll('#cards .card').forEach(b=>{
+    const f = byId[b.dataset.id];
+    const hay = [f.name, f.question, f.category, (f.keywords||[]).join(' '), f.verdict||'', f.intro||'',
+      ...(f.groups||[]).map(g=>g.label+' '+g.items.map(i=>typeof i==='string'?i:i.text).join(' ')),
+      ...(f.guideCards||[]).map(c=>c.title+' '+c.items.join(' ')),
+      ...(f.steps||[]).map(s=>s.title+' '+s.text)
+    ].join(' ').toLowerCase();
+    const ok = (!q || hay.includes(q)) && (state.cat==='전체' || f.category===state.cat);
+    b.hidden = !ok;
+    if(ok) n++;
+  });
+  el('#cnt').textContent = n + '종';
+  el('#empty').hidden = n>0;
+}
+
+let current = null;
+function openForm(id){
+  current = byId[id];
+  document.body.dataset.view = 'detail';
+  renderDetail();
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+function closeForm(){
+  document.body.dataset.view = 'list';
+  current = null;
+  window.scrollTo(0,0);
+}
+
+function renderDetail(){
+  const f = current;
+  const st = store.get(f.id);
+  st.checks = st.checks||{}; st.yes = st.yes||{}; st.scores = st.scores||{}; st.steps = st.steps||{};
+  const wrap = el('#detailIn');
+  const color = catColor[f.category];
+  wrap.style.setProperty('--cat', color);
+
+  let h = '';
+  h += '<button class="back" id="backBtn">‹ 목록으로</button>';
+  h += '<div class="dhead">';
+  h += '<div class="kicker"><span style="color:'+color+'">●</span><span>'+esc(f.category)+'</span><span>·</span><span>'+
+       (f.mode==='score'?'점수 합산':f.mode==='steps'?'단계 확인':f.mode==='guide'?'비교 안내':'체크형')+'</span></div>';
+  h += '<h2>'+esc(f.name)+'</h2><div class="qq">'+esc(f.question)+'</div></div>';
+
+  if(f.intro) h += '<p class="intro">'+esc(f.intro)+'</p>';
+  const hint = f.itemLabel || f.uiHint;
+  if(hint) h += '<p class="intro" style="border-left-color:transparent;background:transparent;padding:0 2px;color:var(--muted);font-size:13px">'+esc(hint)+'</p>';
+
+  if(f.mode==='steps'){
+    h += f.steps.map((s,i)=>{
+      const done = !!st.steps[i];
+      return '<div class="step" data-step="'+i+'" data-done="'+(done?1:0)+'">'+
+        '<div class="sb">'+esc(s.label)+'</div>'+
+        '<div class="sc"><div class="h">'+esc(s.title)+'</div>'+(s.text?'<div class="b">'+esc(s.text)+'</div>':'')+'</div></div>';
+    }).join('');
+  } else if(f.mode==='guide'){
+    h += (f.guideCards||[]).map((c,i)=>
+      '<div class="gcard" data-g="'+i+'" aria-expanded="false">'+
+        '<button><span>'+esc(c.title)+'</span><span class="arw">›</span></button>'+
+        '<div class="gbody"><ul>'+c.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'
+    ).join('');
+  } else if(f.mode==='score'){
+    h += f.groups.map((g,gi)=>{
+      let inner = '<div class="grp"><h3>'+esc(g.label)+'</h3>';
+      g.items.forEach((it,ii)=>{
+        const id = itemId(gi,ii);
+        const text = (typeof it==='string') ? it : it.text;
+        const opts = (it && it.pts) ? f.scoreOptions.map((o,k)=>({label:o.label,v:it.pts[k]})) : f.scoreOptions;
+        const cur = st.scores[id];
+        inner += '<div class="srow"><div class="st">'+esc(text)+'</div><div class="opts">'+
+          opts.map(o=>'<button class="opt" data-score="'+id+'" data-v="'+o.v+'" aria-pressed="'+(Number(cur)===Number(o.v))+'">'+esc(o.label)+'</button>').join('')+
+          '</div></div>';
+      });
+      return inner+'</div>';
+    }).join('');
+    if(f.scoreLast){
+      const cur = st.scores['last'];
+      h += '<div class="grp"><h3>마지막 문항</h3><div class="srow"><div class="st">'+esc(f.scoreLast.label)+'</div>'+
+        '<div class="opts">'+f.scoreLast.options.map(o=>'<button class="opt" data-score="last" data-v="'+o.v+'" aria-pressed="'+(Number(cur)===Number(o.v))+'">'+esc(o.label)+'</button>').join('')+
+        '</div></div></div>';
+    }
+  } else {
+    h += f.groups.map((g,gi)=>{
+      let inner = '<div class="grp"><h3>'+esc(g.label)+'</h3>';
+      g.items.forEach((txt,ii)=>{
+        const id = itemId(gi,ii);
+        inner += '<label class="item"><input type="checkbox" data-chk="'+id+'" '+(st.checks[id]?'checked':'')+'>'+
+          '<span class="box"></span><span class="txt">'+esc(typeof txt==='string'?txt:txt.text)+'</span></label>';
+      });
+      return inner+'</div>';
+    }).join('');
+    if(f.yesno){
+      h += '<div class="grp"><h3>문진</h3>' + f.yesno.map(y=>
+        '<div class="srow"><div class="st">'+esc(y.label)+'</div><div class="yn">'+
+        ['예','아니요'].map(v=>'<button data-yes="'+y.id+'" data-v="'+v+'" aria-pressed="'+(st.yes[y.id]===v)+'">'+v+'</button>').join('')+
+        '</div></div>').join('')+'</div>';
+    }
+  }
+
+  if(f.reference){
+    h += '<div class="grp"><h3>'+esc(f.reference.title)+'</h3><div class="gcard" aria-expanded="true">'+
+      '<div class="gbody" style="display:block"><ul>'+f.reference.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div></div>';
+  }
+  if(f.diagram){
+    h += '<div class="grp"><h3>함께 보는 설명 · '+esc(f.diagram.title)+'</h3><div class="gcard" aria-expanded="true">'+
+      '<div class="gbody" style="display:block"><ul>'+f.diagram.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div></div>';
+  }
+
+  const r = evaluate(f, st);
+  h += '<div class="verdict"><b>검진표 판정 안내</b>'+esc(f.verdict)+'</div>';
+  if(f.rule && f.rule.note && f.mode!=='guide') h += '<div class="note">※ '+esc(f.rule.note)+'</div>';
+
+  h += '<div class="result"><div class="resbox">'+
+    '<div class="stamp" id="stamp" data-state="'+(r.state==='info'?'':r.state)+'">'+stampText(r.state)+'</div>'+
+    '<div class="resbody"><div class="resline" id="resLine" data-state="'+(r.state==='info'?'':r.state)+'">'+esc(r.line)+'</div>'+
+    '<div class="resrule" id="resSub">'+esc(r.sub||'')+'</div></div>'+
+    '<div class="resbtns"><a href="tel:0517228063">전화</a>'+
+    '<a class="k" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡</a></div>'+
+    '</div><div class="resfoot"><button class="ghost" id="resetOne">이 체크 지우기</button></div></div>';
+
+  h += '<p class="note" style="margin-top:12px">체크 결과는 참고용이며 진단이 아닙니다. 정확한 진단과 처방은 진료 시 진맥과 상담으로 확인합니다.</p>';
+
+  wrap.innerHTML = h;
+  el('#backBtn').onclick = closeForm;
+  el('#resetOne').onclick = ()=>{ store.clear(f.id); renderDetail(); window.scrollTo(0,0); };
+  wrap.querySelectorAll('.item input').forEach(inp=>{
+    inp.onchange = ()=>{ st.checks[inp.dataset.chk] = inp.checked; store.set(f.id, st); refreshResult(); };
+  });
+  wrap.querySelectorAll('[data-yes]').forEach(b=>{
+    b.onclick = ()=>{ st.yes[b.dataset.yes] = b.dataset.v; store.set(f.id, st);
+      wrap.querySelectorAll('[data-yes="'+b.dataset.yes+'"]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      refreshResult(); };
+  });
+  wrap.querySelectorAll('[data-score]').forEach(b=>{
+    b.onclick = ()=>{ st.scores[b.dataset.score] = Number(b.dataset.v); store.set(f.id, st);
+      wrap.querySelectorAll('[data-score="'+b.dataset.score+'"]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      refreshResult(); };
+  });
+  wrap.querySelectorAll('.step').forEach(s=>{
+    s.onclick = ()=>{ const i = s.dataset.step; st.steps[i] = !st.steps[i]; store.set(f.id, st);
+      s.dataset.done = st.steps[i]?1:0; refreshResult(); };
+  });
+  wrap.querySelectorAll('.gcard[data-g] > button').forEach(b=>{
+    b.onclick = ()=>{ const c = b.parentElement; c.setAttribute('aria-expanded', String(c.getAttribute('aria-expanded')!=='true')); };
+  });
+}
+
+function refreshResult(){
+  const f = current; if(!f) return;
+  const st = store.get(f.id);
+  const r = evaluate(f, st);
+  const s = el('#stamp'), l = el('#resLine'), sub = el('#resSub');
+  if(!s) return;
+  s.dataset.state = r.state==='info' ? '' : r.state;
+  s.innerHTML = stampText(r.state);
+  l.dataset.state = r.state==='info' ? '' : r.state;
+  l.textContent = r.line;
+  sub.textContent = r.sub||'';
+  const mini = document.querySelector('#cards .card[data-id="'+f.id+'"] .mini');
+  if(mini){
+    const cnt = (f.mode==='check'||f.mode==='mixed') ? countItems(f)+'문항' : '';
+    mini.textContent = cnt + (r.state==='warn'?' · 상담권장':'');
+    mini.classList.toggle('warn', r.state==='warn');
+  }
+}
+el('#q').addEventListener('input', e=>{ state.q = e.target.value; filterList(); });
+
+/* ================= 체질·몸 상태 경향 ================= */
+/* 축: body(마름-lean / 통통-heavy), temp(한-cold / 열-heat), qi(허-weak / 실-strong) */
+const CQ = [
+  { k:'body', q:'체형은 어느 쪽에 가깝나요?', a:[
+      {t:'마른 편이에요 — 살이 잘 붙지 않아요', w:{lean:2}},
+      {t:'보통이에요', w:{lean:1,heavy:1}},
+      {t:'통통한 편이에요 — 살이 잘 붙어요', w:{heavy:2}} ]},
+  { k:'body', q:'배와 허벅지에 살이 있는 편인가요?', a:[
+      {t:'거의 없어요', w:{lean:1}},
+      {t:'조금 있어요', w:{lean:.5,heavy:.5}},
+      {t:'많이 있는 편이에요', w:{heavy:1}} ]},
+  { k:'qi', q:'배는 누르면 어떤가요? (복부 탄력)', a:[
+      {t:'물렁하고 힘이 없어요', w:{weak:1.5}},
+      {t:'보통이에요', w:{weak:.5,strong:.5}},
+      {t:'단단하고 힘이 있어요', w:{strong:1.5}} ]},
+  { k:'temp', q:'손발은 보통 어느 쪽인가요?', a:[
+      {t:'차가운 편이에요', w:{cold:1.5}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'따뜻하거나 뜨거운 편이에요', w:{heat:1.5}} ]},
+  { k:'temp', q:'더위와 추위, 어느 쪽이 더 힘든가요?', a:[
+      {t:'추위가 힘들어요 — 몸을 따뜻하게 해야 해요', w:{cold:1.5}},
+      {t:'둘 다 비슷해요', w:{cold:.5,heat:.5}},
+      {t:'더위가 힘들어요 — 열이 많은 편이에요', w:{heat:1.5}} ]},
+  { k:'temp', q:'땀은 어느 편인가요?', a:[
+      {t:'거의 안 나고, 나도 금방 서늘해져요', w:{cold:1}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'조금만 움직여도 많이 나고 끈적해요', w:{heat:1}} ]},
+  { k:'temp', q:'목마름은 어떤가요?', a:[
+      {t:'별로 없고 물을 적게 마셔요', w:{cold:1}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'자주 목이 마르고 찬물을 찾아요', w:{heat:1.5}} ]},
+  { k:'qi', q:'식욕은 어떤 편인가요?', a:[
+      {t:'적은 편이고 먹는 게 귀찮아요', w:{weak:1}},
+      {t:'보통이에요', w:{weak:.5,strong:.5}},
+      {t:'왕성하고 많이 먹어요', w:{strong:1.5}} ]},
+  { k:'qi', q:'소화는 어떤가요?', a:[
+      {t:'잘 체하고 더부룩해요', w:{weak:1.5}},
+      {t:'보통이에요', w:{weak:.5,strong:.5}},
+      {t:'잘 안 체하고 소화가 빨라요', w:{strong:1.5}} ]},
+  { k:'qi', q:'기운은 어떤가요?', a:[
+      {t:'쉽게 피로하고 기운이 없어요', w:{weak:1.5}},
+      {t:'보통이에요', w:{weak:.5,strong:.5}},
+      {t:'기운이 넘치고 회복이 빨라요', w:{strong:1.5}} ]},
+  { k:'temp', q:'대변은 어떤 편인가요?', a:[
+      {t:'묽거나 무르고 자주 봐요', w:{cold:1,weak:.5}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'단단하고 변비가 잦아요', w:{heat:1,strong:.5}} ]},
+  { k:'temp', q:'소변은 어떤 편인가요?', a:[
+      {t:'맑고 자주 봐요', w:{cold:1}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'양이 적고 색이 진해요', w:{heat:1}} ]},
+  { k:'temp', q:'잠은 어떤 편인가요?', a:[
+      {t:'잠이 많고 깨도 무거워요', w:{cold:1,weak:.5}},
+      {t:'보통이에요', w:{cold:.5,heat:.5}},
+      {t:'잠이 얕고 자주 깨거나 잘 못 자요', w:{heat:1,weak:.5}} ]},
+  { k:'qi', q:'평소 성향은 어느 쪽인가요?', a:[
+      {t:'느긋하고 신중한 편이에요', w:{weak:.5,heavy:.5}},
+      {t:'그때그때 달라요', w:{}},
+      {t:'빠르고 추진력이 있는 편이에요', w:{strong:1}} ]}
+];
+
+const TYPES = {
+  '마한허': {
+    sum:'마르고 몸이 찬 편 — 기운은 약한 쪽',
+    desc:'살이 잘 붙지 않는 체형에 몸이 차고 기운이 약한 편입니다. 손발이 차고 소화력이 떨어지며 쉽게 지치는 경향이 있습니다.',
+    care:['따뜻한 성질의 음식(생강·계피·마늘, 따뜻한 국물)을 챙기세요.','찬 음식·찬 음료·날것은 줄이는 편이 좋습니다.','무리한 유산소보다 걷기·스트레칭으로 몸을 데우세요.','배와 발을 따뜻하게 하고 잠을 넉넉히 자세요.']
+  },
+  '마열허': {
+    sum:'마르고 열이 많은 편 — 진액이 부족한 쪽',
+    desc:'마른 체형에 열이 많고 진액이 마른 편입니다. 갈증과 입 마름, 잠이 얕고 피로가 겹치는 경향이 있습니다.',
+    care:['담백한 식사와 충분한 물로 진액을 채우세요.','닭·오리·기름진 음식, 술·카페인은 줄이세요.','땀을 많이 빼는 운동보다 가볍게 걷는 편이 좋습니다.','잠을 미루지 말고 일정한 시간에 자세요.']
+  },
+  '통한허': {
+    sum:'통통하고 몸이 찬 편 — 붓고 무거운 쪽',
+    desc:'통통한 편에 몸이 차고 기운이 약해, 붓기와 냉증, 무기력이 함께 오는 경향이 있습니다. 대사가 느린 편입니다.',
+    care:['따뜻한 음식으로 몸을 데우고 찬 음식은 줄이세요.','국물·밀가루·야식은 붓기를 키우니 줄이세요.','걷기·수중운동으로 땀을 살짝 내세요.','반신욕과 규칙적인 활동으로 순환을 도우세요.']
+  },
+  '통열실': {
+    sum:'통통하고 열이 많은 편 — 기운은 실한 쪽',
+    desc:'체격이 있고 열이 많은 편입니다. 땀이 많고 답답함을 자주 느끼며 식욕과 소화가 좋은 경향이 있습니다.',
+    care:['과식과 야식을 줄이고 규칙적으로 드세요.','오이·배추·해조류처럼 시원한 성질의 음식을 챙기세요.','유산소 운동으로 열을 내보내되 과열은 피하세요.','물을 충분히 마시고 스트레스를 풀어 주세요.']
+  },
+  '통열허': {
+    sum:'통통하고 열은 있는데 기운이 없는 편 — 수독이 겹친 쪽',
+    desc:'통통한 편에 열이 있으면서 기운이 약하고 물이 잘 돌지 않는 편입니다. 갈증이 있어도 붓고 무거운 느낌이 겹칩니다.',
+    care:['찬물을 한꺼번에 많이 마시기보다 조금씩 나누어 드세요.','짠 음식·야식·단 음식으로 붓지 않게 하세요.','연근·배추·흰살 생선처럼 담백한 음식이 좋습니다.','걷기와 스트레칭, 반신욕으로 순환을 도우세요.']
+  }
+};
+
+const conState = { i:0, ans:new Array(CQ.length).fill(null) };
+
+function conRender(){
+  const onQuiz = document.body.dataset.con==='quiz';
+  el('#conStart').hidden = onQuiz || document.body.dataset.con==='result';
+  el('#conQuiz').hidden = !onQuiz;
+  el('#conResult').hidden = document.body.dataset.con!=='result';
+}
+
+function conStart(){
+  conState.i = 0;
+  conState.ans = new Array(CQ.length).fill(null);
+  document.body.dataset.con = 'quiz';
+  conRender(); conQuestion();
+}
+
+function conQuestion(){
+  const q = CQ[conState.i];
+  el('#cProg').textContent = (conState.i+1) + ' / ' + CQ.length;
+  el('#cBar').style.width = Math.round((conState.i+1)/CQ.length*100) + '%';
+  const cur = conState.ans[conState.i];
+  el('#qcard').innerHTML =
+    '<div class="qno">Q'+(conState.i+1)+'.</div>'+
+    '<h2>'+esc(q.q)+'</h2>'+
+    '<div class="qopts" role="radiogroup">'+ q.a.map((o,oi)=>
+      '<button class="qopt" role="radio" aria-checked="'+(cur===oi)+'" data-oi="'+oi+'"><span class="dot"></span><span>'+esc(o.t)+'</span></button>'
+    ).join('')+'</div>';
+  el('#qcard').querySelectorAll('.qopt').forEach(b=>{
+    b.onclick = ()=>{
+      conState.ans[conState.i] = Number(b.dataset.oi);
+      try{ localStorage.setItem('gcheck_con', JSON.stringify(conState.ans)); }catch(e){}
+      setTimeout(()=>{
+        if(conState.i < CQ.length-1){ conState.i++; conQuestion(); }
+        else conResult();
+      }, 130);
+    };
+  });
+  el('#cPrev').hidden = conState.i===0;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function conScores(){
+  const ax = {lean:0,heavy:0,cold:0,heat:0,weak:0,strong:0};
+  conState.ans.forEach((ai,qi)=>{
+    if(ai==null) return;
+    const w = CQ[qi].a[ai].w || {};
+    for(const k in w) ax[k] += w[k];
+  });
+  return ax;
+}
+
+function conType(ax){
+  const n = v => v/(v+ (ax[opposite(v)]||0) || 1);
+  const bodyL = ax.lean, bodyH = ax.heavy, cold = ax.cold, heat = ax.heat, weak = ax.weak, strong = ax.strong;
+  const s = {
+    '마한허': bodyL*1 + cold*1 + weak*1,
+    '마열허': bodyL*1 + heat*1 + weak*1,
+    '통한허': bodyH*1 + cold*1 + weak*1,
+    '통열실': bodyH*1 + heat*1 + strong*1,
+    '통열허': bodyH*1 + heat*1 + weak*1
+  };
+  const ranked = Object.keys(s).sort((a,b)=>s[b]-s[a]);
+  return { best: ranked[0], second: ranked[1], scores: s };
+}
+
+function pct(a,b){ const t=a+b; return t? Math.round(a/t*100) : 50; }
+
+function conResult(){
+  document.body.dataset.con = 'result';
+  const ax = conScores();
+  const {best, second} = conType(ax);
+  const T = TYPES[best];
+  const leanP = pct(ax.lean, ax.heavy), heatP = pct(ax.heat, ax.cold), strongP = pct(ax.strong, ax.weak);
+  const close = second && Math.abs((ax[second]||0)-0)>=0; // placeholder to keep simple
+  let h = '';
+  h += '<div class="typecard"><div class="lab">체질 경향 · 참고용</div>'+
+       '<h2>'+esc(best)+' 경향</h2><div class="desc">'+esc(T.sum)+'</div></div>';
+  h += '<div class="axis">'+
+    '<div class="arow"><b>마른 편 '+leanP+'%</b><span>통통한 편 '+(100-leanP)+'%</span></div>'+
+    '<div class="track"><i class="l" style="width:'+leanP+'%"></i><i class="r" style="width:'+(100-leanP)+'%"></i></div>'+
+    '<div class="arow"><b>더운 편 '+heatP+'%</b><span>찬 편 '+(100-heatP)+'%</span></div>'+
+    '<div class="track"><i class="l" style="width:'+heatP+'%"></i><i class="r" style="width:'+(100-heatP)+'%"></i></div>'+
+    '<div class="arow"><b>기운 실한 편 '+strongP+'%</b><span>허한 편 '+(100-strongP)+'%</span></div>'+
+    '<div class="track"><i class="l" style="width:'+strongP+'%"></i><i class="r" style="width:'+(100-strongP)+'%"></i></div>'+
+  '</div>';
+  h += '<div class="cblock"><h3>이런 경향이 보여요</h3><p style="margin:0;font-size:14px;line-height:1.65;color:var(--ink-2)">'+esc(T.desc)+'</p></div>';
+  h += '<div class="cblock"><h3>생활에서 챙기면 좋은 것</h3><ul>'+T.care.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  h += '<div class="cblock" style="border-color:#efc8bd;background:var(--warn-soft)">'+
+       '<h3 style="color:var(--warn)">꼭 기억해 주세요</h3>'+
+       '<p style="margin:0;font-size:13.5px;line-height:1.65;color:#6d3a2c">이 결과는 <b>참고용 경향</b>입니다. 체질은 진맥과 문진으로 확인하며, 같은 체질이라도 지금의 한열·허실 상태에 따라 처방이 달라집니다. 불편한 증상이 있으면 진료로 확인해 주세요.</p></div>';
+  h += '<div class="cbtns">'+
+       '<a class="cbtn solid" href="tel:0517228063">전화로 상담</a>'+
+       '<a class="cbtn kakao" href="https://pf.kakao.com/_nxixnxoxb" target="_blank" rel="noopener">카톡 채널 상담</a>'+
+       '</div>';
+  h += '<div class="cbtns"><button class="cbtn" id="conAgain">다시 체크하기</button></div>';
+  el('#conResult').innerHTML = h;
+  el('#conAgain').onclick = conStart;
+  conRender();
+  window.scrollTo(0,0);
+}
+
+el('#conStartBtn').onclick = conStart;
+el('#cPrev').onclick = ()=>{ if(conState.i>0){ conState.i--; conQuestion(); } };
+
+el('#hdrBack').onclick = closeForm;
+
+/* ---------- 초기화 ---------- */
+(function init(){
+  buildChips();
+  renderList();
+  const p = new URLSearchParams(location.search);
+  const tab = p.get('tab');
+  setTab(tab==='constitution' ? 'constitution' : 'symptoms', false);
+})();
+</script>
+</body>
+</html>
